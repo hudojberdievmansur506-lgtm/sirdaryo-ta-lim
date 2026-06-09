@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Redirect all SPA routing to index.html for smooth client-side navigation
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Environment configuration
+[build.environment]
+  NODE_VERSION = "20"

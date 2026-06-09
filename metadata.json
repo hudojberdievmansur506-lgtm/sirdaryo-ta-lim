@@ -1,0 +1,10 @@
+{
+  "name": "Sirdaryo Viloyati Raqamli Ta'lim Analitika Platformasi",
+  "description": "Sirdaryo viloyati yagona raqamli ta’lim boshqaruvi, monitoring va analitika platformasi. Maktablar va bog‘chalar reytingi, GIS xarita va Sun’iy intellekt tahlillari.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
