@@ -32,7 +32,10 @@ import {
   GraduationCap,
   Award,
   Percent,
-  Briefcase
+  Briefcase,
+  Search,
+  Filter,
+  CheckCircle2
 } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend, ComposedChart, Line } from "recharts";
 
@@ -43,6 +46,11 @@ interface SchoolPassportViewProps {
 export default function SchoolPassportView({ school }: SchoolPassportViewProps) {
   const [innerTab, setInnerTab] = useState<"general" | "leaders" | "students" | "teachers" | "material_finance">("general");
   const [activeGradYear, setActiveGradYear] = useState<number | null>(null);
+
+  // State for student certificates section
+  const [certSearch, setCertSearch] = useState("");
+  const [certGradeFilter, setCertGradeFilter] = useState("all");
+  const [certSubjectFilter, setCertSubjectFilter] = useState("all");
 
   // Summing student counts for chart representation
   const gradeChartData = Object.entries(school.studentStats.gradeDistribution).map(([grade, count]) => ({
@@ -64,6 +72,19 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
     : (sortedGradHistory[0]?.year || 2025);
 
   const selectedYearData = school.graduatesHistory.find(g => g.year === selectedYear) || school.graduatesHistory[0];
+
+  // Dynamically resolve certificate statistics and lists
+  const certificateList = school.studentCertificates || [];
+  const uniqueGrades = Array.from(new Set(certificateList.map(c => c.grade))).sort();
+  const uniqueSubjects = Array.from(new Set(certificateList.map(c => c.subject))).sort();
+
+  const filteredCerts = certificateList.filter(c => {
+    const matchesSearch = c.fullName.toLowerCase().includes(certSearch.toLowerCase()) || 
+                          c.seriesNumber.toLowerCase().includes(certSearch.toLowerCase());
+    const matchesGrade = certGradeFilter === "all" || c.grade === certGradeFilter;
+    const matchesSubject = certSubjectFilter === "all" || c.subject === certSubjectFilter;
+    return matchesSearch && matchesGrade && matchesSubject;
+  });
 
   return (
     <div id="school-passport-card" className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
@@ -92,6 +113,12 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
               <span className="text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 py-0.5 px-3 rounded-full uppercase font-semibold">
                 TA'LIM SIFATI INDEX (TSI): {school.academicStats.qualityRate}%
               </span>
+              {school.achievements && school.achievements.length > 0 && (
+                <span className="text-[10px] font-mono font-bold bg-amber-100 text-amber-800 border border-amber-200 py-0.5 px-3 rounded-full uppercase font-semibold flex items-center gap-1">
+                  <Trophy className="w-3.5 h-3.5 text-amber-600" />
+                  YUTUQLAR: {school.achievements.length} TA
+                </span>
+              )}
             </div>
             
             <h2 className="text-2xl font-extrabold text-slate-900 mt-2 leading-tight">
@@ -147,6 +174,126 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
         {/* TAB 1: GENERAL PASSPORT STATS */}
         {innerTab === "general" && (
           <div id="school-tab-general-content" className="space-y-6">
+            
+            {/* OFFICIAL DOCUMENT SCAN DATA (MAPPED FROM IMAGE) */}
+            {school.lastRepairedYear && (
+              <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 shadow-md border border-slate-800 space-y-6 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
+                  <FileSpreadsheet className="w-48 h-48" />
+                </div>
+                
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4 relative z-10">
+                  <div>
+                    <span className="text-[10px] uppercase font-mono font-bold tracking-widest bg-blue-500/20 text-blue-300 py-1 px-3 rounded-full border border-blue-500/30">
+                      RASMIY SKANERLANGAN HUJJAT (7-MAKTAB)
+                    </span>
+                    <h3 className="text-lg font-extrabold font-sans mt-2 tracking-tight">
+                      Maktab Pasportining Tasdiqlangan Hujjatli Ma'lumotlari
+                    </h3>
+                  </div>
+                  <div className="text-[11px] font-mono font-medium text-slate-300">
+                    Sohasi: 2026-yil monitoringi
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
+                  
+                  {/* Item 1: Building state */}
+                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 bg-blue-500/20 text-blue-300 rounded-xl">
+                        <Building2 className="w-4 h-4" />
+                      </div>
+                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Binoning Holati</span>
+                    </div>
+                    <div className="space-y-1 text-xs">
+                      <p className="text-slate-300">Qurilgan yili: <strong className="text-white font-extrabold">{school.establishedYear}-yil</strong></p>
+                      {school.locationType && (
+                        <p className="text-slate-300">Joylashuvi: <strong className="text-white font-extrabold">{school.locationType}</strong></p>
+                      )}
+                      <p className="text-slate-300">Oxirgi ta'mirlash: <strong className="text-white font-extrabold">{school.lastRepairedYear}-y. ({school.lastRepairedType})</strong></p>
+                      <p className="text-slate-300">Bino holati: <strong className={`${school.buildingStatus?.toLowerCase() === "ta'mirlanmoqda" ? "text-amber-400 animate-pulse" : "text-emerald-400"} font-extrabold uppercase`}>{school.buildingStatus}</strong></p>
+                    </div>
+                  </div>
+
+                  {/* Item 2: Capacity & shifts */}
+                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 bg-indigo-500/20 text-indigo-300 rounded-xl">
+                        <Activity className="w-4 h-4" />
+                      </div>
+                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Smena va Quvvat</span>
+                    </div>
+                    <div className="space-y-1 text-xs">
+                      <p className="text-slate-300">O'quvchi o'rni: <strong className="text-white font-extrabold">{school.capacity} o'rin</strong></p>
+                      <p className="text-slate-300">O'quvchilar soni: <strong className="text-white font-extrabold">{school.activeStudents} nafar</strong></p>
+                      <p className="text-slate-300">Navbatlilik (Smena): <strong className="text-amber-400 font-extrabold">{school.shiftsCount} navbatda o'qitiladi</strong></p>
+                    </div>
+                  </div>
+
+                  {/* Item 3: Classrooms & Tech */}
+                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 bg-purple-500/20 text-purple-300 rounded-xl">
+                        <Wrench className="w-4 h-4" />
+                      </div>
+                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Sinflar va Xonalar</span>
+                    </div>
+                    <div className="space-y-1 text-xs">
+                      <p className="text-slate-300">O'quv sinflari jami: <strong className="text-white font-extrabold">44 ta sinf (1.5 koeffitsiyent)</strong></p>
+                      <p className="text-slate-300">Ta'lim tili: <strong className="text-white font-extrabold">Rus va O'zbek tili</strong></p>
+                      <p className="text-slate-300">Maxsus fan xonalari: <strong className="text-rose-400 font-extrabold uppercase">{school.specialClassroomsStatus}</strong></p>
+                    </div>
+                  </div>
+
+                  {/* Item 4: Cameras details */}
+                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 bg-emerald-500/20 text-emerald-300 rounded-xl">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Kameralar Monitoringi</span>
+                    </div>
+                    {school.detailedCameras && (
+                      <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-300 font-semibold font-mono">
+                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
+                          PTZ: <strong className="text-white font-bold block">{school.detailedCameras.ptz} dona</strong>
+                        </div>
+                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
+                          Sinfda: <strong className="text-white font-bold block">{school.detailedCameras.classrooms} dona</strong>
+                        </div>
+                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
+                          Yo'lakda: <strong className="text-white font-bold block">{school.detailedCameras.corridor} dona</strong>
+                        </div>
+                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
+                          Tashqarida: <strong className="text-white font-bold block">{school.detailedCameras.outside} dona</strong>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                </div>
+
+                {/* Problems on internal control */}
+                {school.internalControlStudents && school.internalControlStudents.length > 0 && (
+                  <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs relative z-10">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                      <span className="font-bold text-rose-300 font-mono uppercase tracking-wider">Ichki nazoratda turuvchi o'quvchilar (Muammolar):</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {school.internalControlStudents.map((stud, idx) => (
+                        <span key={idx} className="bg-rose-500/20 border border-rose-500/30 text-rose-200 py-1 px-3 rounded-lg font-bold">
+                          {idx + 1}. {stud}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Box 1: Quick details */}
@@ -692,6 +839,268 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
               </div>
             </div>
 
+            {/* O'quvchilar yutuqlari section */}
+            {school.achievements && school.achievements.length > 0 && (
+              <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white p-6 rounded-3xl border border-indigo-950 shadow-md space-y-6 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
+                  <Trophy className="w-48 h-48" />
+                </div>
+                
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 relative z-10">
+                  <div>
+                    <span className="text-[9px] uppercase font-mono font-bold tracking-widest bg-amber-500/20 text-amber-300 py-1 px-3 rounded-full border border-amber-500/30">
+                      MAKTAB FAHRLARI (YUTUQLAR)
+                    </span>
+                    <h3 className="text-lg font-extrabold font-sans mt-2 tracking-tight">
+                      O'quvchilarimizning Fan va Sport Yo'nalishidagi Yutuqlari
+                    </h3>
+                  </div>
+                  <div className="text-xs font-mono font-semibold text-slate-350">
+                    Jami yutuqlar: {school.achievements.length} ta
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
+                  {school.achievements.map((item, idx) => {
+                    const isRank1 = item.rank === 1 || item.rank === "1";
+                    const isRank2 = item.rank === 2 || item.rank === "2";
+                    return (
+                      <div key={idx} className="bg-white/5 border border-white/10 p-4 rounded-2xl flex flex-col justify-between hover:bg-white/10 transition-colors">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-3">
+                            <span className="text-[10px] font-bold font-mono text-slate-300 uppercase tracking-wide bg-white/10 py-0.5 px-2.5 rounded">
+                              {item.grade}
+                            </span>
+                            <span className={`text-[10px] font-bold font-mono py-0.5 px-2.5 rounded flex items-center gap-1 ${
+                              isRank1 
+                                ? "bg-amber-500/20 text-amber-300 border border-amber-500/30" 
+                                : isRank2
+                                  ? "bg-slate-300/20 text-slate-200 border border-slate-300/30"
+                                  : "bg-orange-500/20 text-orange-300 border border-orange-500/30"
+                            }`}>
+                              <Trophy className="w-3 h-3 text-amber-400 shrink-0" />
+                              {item.rank}-o‘rin
+                            </span>
+                          </div>
+
+                          <h4 className="text-sm font-black text-white tracking-tight">
+                            {item.studentName}
+                          </h4>
+                          <p className="text-xs text-slate-300 mt-2 leading-relaxed font-semibold">
+                            {item.achievement}
+                          </p>
+                        </div>
+
+                        {item.date && (
+                          <div className="mt-4 pt-2 border-t border-white/5 text-[9px] font-mono text-slate-400">
+                            Sana: {item.date}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* O'quvchilar Sertifikatlari Monitoringi va Ro'yxati */}
+            {school.graduateCertificateStats && school.graduateCertificateStats.length > 0 && (
+              <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div>
+                  <h3 className="text-base font-extrabold text-slate-900 font-sans tracking-tight flex items-center gap-2">
+                    <FileSpreadsheet className="w-5 h-5 text-teal-600" />
+                    Bitiruvchilarning Sertifikatlari To'g'risida Ma'lumot (7-11-sinflar)
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 font-semibold">
+                    7-11-sinf o'quvchilarining milliy va xalqaro fan sertifikatlari olish ko'rsatkichlari tahlili
+                  </p>
+                </div>
+
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-xs text-left border-collapse">
+                    <thead>
+                      <tr className="bg-zinc-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-mono text-[10px]">
+                        <th className="p-3.5 font-bold">Sinf</th>
+                        <th className="p-3.5 text-center font-bold">O'quvchi soni</th>
+                        <th className="p-3.5 text-center font-bold">OTMga topshirganlar</th>
+                        <th className="p-3.5 text-center font-bold">Jami sertifikatlar</th>
+                        <th className="p-3.5 text-center font-bold">Muddatidan oldin OTMga kirganlar</th>
+                        <th className="p-3.5 text-center font-bold">1 ta sertifikatli</th>
+                        <th className="p-3.5 text-center font-bold">2 ta sertifikatli</th>
+                        <th className="p-3.5 text-center font-bold">3 ta sertifikatli</th>
+                        <th className="p-3.5 text-center font-bold">4 ta sertifikatli</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                      {school.graduateCertificateStats.map((row, idx) => (
+                        <tr key={idx} className="hover:bg-slate-50/50">
+                          <td className="p-3.5 font-bold text-slate-900 font-mono text-xs">{row.grade}</td>
+                          <td className="p-3.5 text-center font-mono">{row.totalGraduates}</td>
+                          <td className="p-3.5 text-center font-mono text-slate-500">{row.appliedToOtm !== undefined ? row.appliedToOtm : "-"}</td>
+                          <td className="p-3.5 text-center font-mono">
+                            <span className="py-0.5 px-2 bg-teal-50 text-teal-700 border border-teal-150 rounded-md font-bold">
+                              {row.totalCertificates} ta
+                            </span>
+                          </td>
+                          <td className="p-3.5 text-center font-mono text-blue-600">{row.earlyOtmAdmissionCount !== undefined ? row.earlyOtmAdmissionCount : "-"}</td>
+                          <td className="p-3.5 text-center font-mono text-slate-500">{row.certCount1}</td>
+                          <td className="p-3.5 text-center font-mono text-slate-500">{row.certCount2 !== undefined ? row.certCount2 : "-"}</td>
+                          <td className="p-3.5 text-center font-mono text-slate-500">{row.certCount3 !== undefined ? row.certCount3 : "-"}</td>
+                          <td className="p-3.5 text-center font-mono text-slate-500">{row.certCount4 !== undefined ? row.certCount4 : "-"}</td>
+                        </tr>
+                      ))}
+                      {/* Summary Row */}
+                      <tr className="bg-slate-50 font-bold border-t border-slate-200">
+                        <td className="p-3.5 text-slate-900 uppercase tracking-wider font-mono text-[10px]">Jami (Total)</td>
+                        <td className="p-3.5 text-center font-mono">{school.graduateCertificateStats.reduce((acc, r) => acc + r.totalGraduates, 0)}</td>
+                        <td className="p-3.5 text-center font-mono">{school.graduateCertificateStats.reduce((acc, r) => acc + (r.appliedToOtm || 0), 0)}</td>
+                        <td className="p-3.5 text-center font-mono text-teal-800">
+                          <span className="py-0.5 px-2 bg-teal-100 text-teal-800 rounded-md">
+                            {school.graduateCertificateStats.reduce((acc, r) => acc + r.totalCertificates, 0)} ta
+                          </span>
+                        </td>
+                        <td className="p-3.5 text-center font-mono text-blue-800">{school.graduateCertificateStats.reduce((acc, r) => acc + (r.earlyOtmAdmissionCount || 0), 0)}</td>
+                        <td className="p-3.5 text-center font-mono">{school.graduateCertificateStats.reduce((acc, r) => acc + r.certCount1, 0)}</td>
+                        <td className="p-3.5 text-center font-mono">{school.graduateCertificateStats.reduce((acc, r) => acc + (r.certCount2 || 0), 0)}</td>
+                        <td className="p-3.5 text-center font-mono">{school.graduateCertificateStats.reduce((acc, r) => acc + (r.certCount3 || 0), 0)}</td>
+                        <td className="p-3.5 text-center font-mono">{school.graduateCertificateStats.reduce((acc, r) => acc + (r.certCount4 || 0), 0)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* List of certified students */}
+            {school.studentCertificates && school.studentCertificates.length > 0 && (
+              <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                  <div>
+                    <h3 className="text-base font-extrabold text-slate-900 font-sans tracking-tight flex items-center gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                      Milliy va Xalqaro Sertifikatga Ega Bo'lgan O'quvchilar Ro'yxati
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1 font-semibold">
+                      Fanlardan milliy va xalqaro sertifikatga ega bo'lgan 7-11-sinf o'quvchilari to'liq ma'lumotlar bazasi
+                    </p>
+                  </div>
+                  <div className="text-xs font-bold font-mono py-1 px-3 bg-slate-100 border border-slate-200 rounded-lg text-slate-700 shrink-0">
+                    Sertifikatlar soni: {filteredCerts.length} / {school.studentCertificates.length}
+                  </div>
+                </div>
+
+                {/* Filters Row */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {/* Search bar */}
+                  <div className="relative">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="text"
+                      placeholder="O'quvchi ismi yoki seriyasi bo'yicha qidirish..."
+                      value={certSearch}
+                      onChange={(e) => setCertSearch(e.target.value)}
+                      className="w-full pl-10 pr-4 py-2 bg-slate-50/50 hover:bg-slate-50 focus:bg-white text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-slate-800"
+                    />
+                  </div>
+
+                  {/* Grade dropdown */}
+                  <div className="relative">
+                    <select
+                      value={certGradeFilter}
+                      onChange={(e) => setCertGradeFilter(e.target.value)}
+                      className="w-full px-4 py-2 bg-slate-50/50 hover:bg-slate-50 focus:bg-white text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-slate-800 appearance-none cursor-pointer"
+                    >
+                      <option value="all">Barcha sinflar (Barchasi)</option>
+                      {uniqueGrades.map((g) => (
+                        <option key={g} value={g}>{g}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Subject dropdown */}
+                  <div className="relative">
+                    <select
+                      value={certSubjectFilter}
+                      onChange={(e) => setCertSubjectFilter(e.target.value)}
+                      className="w-full px-4 py-2 bg-slate-50/50 hover:bg-slate-50 focus:bg-white text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-slate-800 appearance-none cursor-pointer"
+                    >
+                      <option value="all">Barcha fanlar (Barchasi)</option>
+                      {uniqueSubjects.map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Table list */}
+                {filteredCerts.length > 0 ? (
+                  <div className="overflow-x-auto rounded-xl border border-slate-200">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead>
+                        <tr className="bg-zinc-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-mono text-[10px]">
+                          <th className="p-3">№</th>
+                          <th className="p-3">O'quvchi F.I.O.</th>
+                          <th className="p-3">Sinf</th>
+                          <th className="p-3">Sertifikat</th>
+                          <th className="p-3">Fan</th>
+                          <th className="p-3 text-center">Daraja (Ball)</th>
+                          <th className="p-3">Hujjat Raqami</th>
+                          <th className="p-3">Berilgan Sana</th>
+                          <th className="p-3">Amal Qilish</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                        {filteredCerts.map((cert, idx) => {
+                          const isHighLevel = cert.level === "C1" || cert.level === "C" || cert.level === "C+";
+                          return (
+                            <tr key={idx} className="hover:bg-slate-50/50">
+                              <td className="p-3 font-mono text-slate-400">{idx + 1}</td>
+                              <td className="p-3 font-bold text-slate-900">{cert.fullName}</td>
+                              <td className="p-3 font-mono">{cert.grade}</td>
+                              <td className="p-3">
+                                <span className={`py-0.5 px-2 text-[10px] rounded border ${
+                                  cert.type === "IELTS" 
+                                    ? "bg-red-50 text-red-700 border-red-200" 
+                                    : cert.type === "SAT"
+                                      ? "bg-cyan-50 text-cyan-700 border-cyan-200"
+                                      : "bg-blue-50 text-blue-700 border-blue-200"
+                                }`}>
+                                  {cert.type} ({cert.name})
+                                </span>
+                              </td>
+                              <td className="p-3 text-slate-900">{cert.subject}</td>
+                              <td className="p-3 text-center">
+                                <span className={`py-1 px-2.5 rounded-full font-mono font-bold text-[10px] ${
+                                  isHighLevel 
+                                    ? "bg-amber-100 text-amber-800 border border-amber-200" 
+                                    : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                }`}>
+                                  {cert.level} ({cert.score})
+                                </span>
+                              </td>
+                              <td className="p-3 font-mono text-slate-500">{cert.seriesNumber}</td>
+                              <td className="p-3 font-mono text-slate-500">{cert.issueDate || "-"}</td>
+                              <td className="p-3 font-mono">
+                                {cert.validUntil ? (
+                                  <span className="text-slate-500">{cert.validUntil}</span>
+                                ) : (
+                                  <span className="text-slate-400 font-normal">Muddatsiz</span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div className="p-12 text-center border border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
+                    <p className="text-xs font-semibold text-slate-450">Kiritilgan parametrlar bo'yicha birorta sertifikat topilmadi.</p>
+                  </div>
+                )}
+              </div>
+            )}
+
           </div>
         )}
 
@@ -700,11 +1109,17 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
           <div id="school-tab-teachers-content" className="space-y-6">
             
             {/* Box summary cards for numbers */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                 <span className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold font-mono">Faol Pedagoglar</span>
-                <p className="text-2xl font-black text-blue-600 mt-1 font-mono">{school.teachers.length}</p>
+                <p className="text-2xl font-black text-blue-600 mt-1 font-mono">{school.totalTeachersCount || school.teachers.length}</p>
               </div>
+              {school.oliyTeachersCount && (
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                  <span className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold font-mono">Oliy Toifali</span>
+                  <p className="text-2xl font-black text-indigo-600 mt-1 font-mono">{school.oliyTeachersCount}</p>
+                </div>
+              )}
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                 <span className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold font-mono">Bo'sh ish o'rinlari</span>
                 <p className="text-2xl font-black text-rose-600 mt-1 font-mono">{school.vacanciesCount}</p>

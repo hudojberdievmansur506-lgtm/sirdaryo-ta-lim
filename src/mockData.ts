@@ -292,19 +292,19 @@ export const mockTeachers: () => Teacher[] = () => [
 
 export const mockSchools: SchoolPassport[] = [
   {
-    id: "school-1",
-    number: "1",
-    name: "Guliston shahar 1-sonli Davlat Ixtisoslashtirilgan Maktabi (IDUM)",
+    id: "school-7",
+    number: "7",
+    name: "Guliston shahar 7-sonli umumta'lim maktabi",
     districtId: "guliston_shahar",
-    address: "Guliston shahri, O'zbekiston shoh ko'chasi, 45-uy",
-    phone: "+998 67 225-10-20",
-    email: "guliston_idum1@xtb.uz",
-    website: "https://1idum-guliston.uz",
+    address: "Guliston shahri, Sayqal MFY, Yoshlik ko'chasi, 51-uy",
+    phone: "+998 67 225-77-77",
+    email: "guliston_maktab7@xtb.uz",
+    website: "https://7maktab-guliston.uz",
     latitude: 40.4897,
     longitude: 68.7845,
-    establishedYear: 1994,
-    capacity: 1200,
-    activeStudents: 1142,
+    establishedYear: 1965,
+    capacity: 800,
+    activeStudents: 1203,
     
     leaders: {
       director: {
@@ -344,7 +344,7 @@ export const mockSchools: SchoolPassport[] = [
         role: "Xo'jalik ishlari bo'yicha o'rinbosar",
         fullName: "Boboyev Farrux Erkinovich",
         photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
-        education: "O'rta-maxsus (Guliston qurilish kolleji)",
+        education: "O'rta-maxsus",
         specialty: "Muhandislik va xo'jalik boshqaruvi",
         experienceYear: 8,
         phone: "+998 97 101-20-30",
@@ -354,24 +354,24 @@ export const mockSchools: SchoolPassport[] = [
     },
     
     studentStats: {
-      girls: 562,
-      boys: 580,
+      girls: 580,
+      boys: 623,
       disabled: 4,
       sociallyNeedy: 14,
       temirDaftar: 6,
       yoshlarDaftar: 9,
       gradeDistribution: {
-        1: 104,
-        2: 98,
-        3: 112,
-        4: 102,
-        5: 110,
-        6: 105,
-        7: 96,
-        8: 108,
-        9: 106,
-        10: 101,
-        11: 94
+        1: 120,
+        2: 115,
+        3: 118,
+        4: 112,
+        5: 116,
+        6: 114,
+        7: 112,
+        8: 120,
+        9: 90,
+        10: 84,
+        11: 102
       }
     },
     
@@ -381,15 +381,12 @@ export const mockSchools: SchoolPassport[] = [
       qualityRate: 74.5,
       educationalEventsCount: 42,
       giftedStudentsCount: 125,
-      preventionListCount: 0
+      preventionListCount: 2
     },
     
     languages: [
-      { name: "Ingliz", groupsCount: 36, studentsCount: 1142, teachersCount: 8, certificateCount: 6 },
-      { name: "Rus", groupsCount: 22, studentsCount: 560, teachersCount: 4, certificateCount: 3 },
-      { name: "Nemis", groupsCount: 8, studentsCount: 180, teachersCount: 2, certificateCount: 1 },
-      { name: "Fransuz", groupsCount: 4, studentsCount: 92, teachersCount: 1, certificateCount: 0 },
-      { name: "Nemis", groupsCount: 2, studentsCount: 40, teachersCount: 1, certificateCount: 1 }
+      { name: "Rus tili (rusiyzabon sinflar)", groupsCount: 23, studentsCount: 640, teachersCount: 38, certificateCount: 12 },
+      { name: "O'zbek tili (o'zbekzabon sinflar)", groupsCount: 21, studentsCount: 563, teachersCount: 35, certificateCount: 5 }
     ],
     
     deepSubjects: ["Matematika", "Informatika", "Ingliz tili"],
@@ -397,7 +394,6 @@ export const mockSchools: SchoolPassport[] = [
     clubs: [
       { name: "Robototexnika va Sun'iy Intellekt", category: "it", participantsCount: 40, leader: "Abdukarimov Bobur", achievements: "Viloyat robototexnika festivalida 1-o'rin (2025)" },
       { name: "Yosh dasturchi (Python & Web)", category: "it", participantsCount: 65, leader: "Abdukarimov Bobur", achievements: "Milliy iqtidorlar tanlovida top 10 loyiha" },
-      { name: "Kreativ Stol tennisi va Shaxmat", category: "sport", participantsCount: 55, leader: "Karimov Ulug'bek", achievements: "Yoshlar ittifoqi viloyat kubogi sohibi" },
       { name: "Olimpiada matematikasi", category: "fan", participantsCount: 30, leader: "Ismoilova Nigora", achievements: "Viloyat olimpiadasida 4 ta oltin medal" }
     ],
     
@@ -425,9 +421,7 @@ export const mockSchools: SchoolPassport[] = [
     graduatesHistory: [
       { year: 2025, totalGraduates: 92, universityEntered: 82, grantCount: 38, contractCount: 44, foreignUniversityCount: 10, vocationalCount: 6, employedCount: 88, unemployedCount: 4 },
       { year: 2024, totalGraduates: 88, universityEntered: 74, grantCount: 32, contractCount: 42, foreignUniversityCount: 8, vocationalCount: 9, employedCount: 82, unemployedCount: 6 },
-      { year: 2023, totalGraduates: 95, universityEntered: 78, grantCount: 28, contractCount: 50, foreignUniversityCount: 5, vocationalCount: 12, employedCount: 88, unemployedCount: 7 },
-      { year: 2022, totalGraduates: 84, universityEntered: 62, grantCount: 18, contractCount: 44, foreignUniversityCount: 3, vocationalCount: 15, employedCount: 79, unemployedCount: 5 },
-      { year: 2021, totalGraduates: 90, universityEntered: 63, grantCount: 20, contractCount: 43, foreignUniversityCount: 4, vocationalCount: 20, employedCount: 84, unemployedCount: 6 }
+      { year: 2023, totalGraduates: 95, universityEntered: 78, grantCount: 28, contractCount: 50, foreignUniversityCount: 5, vocationalCount: 12, employedCount: 88, unemployedCount: 7 }
     ],
     
     facilities: {
@@ -454,7 +448,7 @@ export const mockSchools: SchoolPassport[] = [
     },
     
     security: {
-      camerasCount: 48,
+      camerasCount: 15,
       hasGuard: true,
       hasFireSystem: true,
       hasEvacuationPlan: true,
@@ -476,407 +470,410 @@ export const mockSchools: SchoolPassport[] = [
     },
     
     finance: {
-      budgetAnnualUzs: 2450000000, // 2.45 mlrd UZS
-      sponsorFundingUzs: 480000000,  // 480 mln UZS
+      budgetAnnualUzs: 2450000000,
+      sponsorFundingUzs: 480000000,
       expensesYtdUzs: 1840000000,
       needsRepair: false
     },
     
     documents: {
-      charterUrl: "/docs/maktab_ustav_school1.pdf",
-      licenseUrl: "/docs/maktab_litsenziya_school1.pdf",
+      charterUrl: "/docs/maktab_ustav_school7.pdf",
+      licenseUrl: "/docs/maktab_litsenziya_school7.pdf",
       ordersCount: 244,
       reportsCount: 56
-    }
-  },
-  {
-    id: "school-2",
-    number: "4",
-    name: "Xovos tumani 4-sonli umumta'lim maktabi",
-    districtId: "xovos_tuman",
-    address: "Xovos tumani, G'alaba qishlog'i, Tinchlik ko'chasi, 12-uy",
-    phone: "+998 67 312-55-44",
-    email: "xovos_maktab4@xtb.uz",
-    website: "https://4maktab-xovos.uz",
-    latitude: 40.1985,
-    longitude: 68.6482,
-    establishedYear: 1978,
-    capacity: 640,
-    activeStudents: 582,
-    
-    leaders: {
-      director: {
-        role: "Maktab Direktori",
-        fullName: "Nomozov Baxtiyor G'ofurovich",
-        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
-        education: "Oliy (GulDU Pedagogika)",
-        specialty: "Tarix o'qituvchisi",
-        experienceYear: 18,
-        phone: "+998 99 712-40-50",
-        email: "nomozov.b@inbox.uz",
-        receptionHours: "Chorshanba: 09:00 - 13:00, Shanba: 10:00 - 12:00"
+    },
+
+    // Scanned data
+    locationType: "Shahar markazida",
+    lastRepairedYear: 2016,
+    lastRepairedType: "Kapital ta'mirlangan",
+    buildingStatus: "ta'mirlanmoqda",
+    shiftsCount: 2,
+    totalTeachersCount: 73,
+    oliyTeachersCount: 17,
+    specialClassroomsStatus: "Jihozlanmagan",
+    internalControlStudents: ["Sharafieva Alina", "Muhitdinov Shahriddin"],
+    detailedCameras: {
+      ptz: 2,
+      classrooms: 8,
+      corridor: 3,
+      outside: 2
+    },
+    achievements: [
+      {
+        studentName: "Mashrabjonova Sarvinoz",
+        grade: "9-E-sinf",
+        achievement: "Ona tili fanidan fan olimpiadasining shahar bosqichida faxrli 3-o‘rinni egalladi.",
+        type: "academic",
+        rank: 3
       },
-      studyDeputy: {
-        role: "O'quv ishlari bo'yicha o'rinbosar",
-        fullName: "Rasulov Otabek Erkinovich",
-        photo: "https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=150",
-        education: "Oliy (SamDU Fizika)",
-        specialty: "Fizika-matematika o'qituvchisi",
-        experienceYear: 10,
-        phone: "+998 91 123-11-22",
-        email: "otabek.rasul@gmail.com",
-        receptionHours: "Seshanba-Payshanba: 14:00 - 17:00"
+      {
+        studentName: "Muxitdinova Madina",
+        grade: "9-D-sinf",
+        achievement: "Fizika fanidan fan olimpiadasining shahar bosqichida faxrli 3-o‘rinni egalladi.",
+        type: "academic",
+        rank: 3
       },
-      spiritualDeputy: {
-        role: "Ma'naviy-ma'rifiy ishlar bo'yicha o'rinbosar",
-        fullName: "Dusanova Dilnoza Bo'ri qizi",
-        photo: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=150",
-        education: "Oliy (O'zMU O'zbek filologiyasi)",
-        specialty: "Filolog",
-        experienceYear: 6,
-        phone: "+998 94 404-50-60",
-        email: "dilnoza.dusanova@umail.uz",
-        receptionHours: "Payshanba-Shanba: 09:00 - 12:00"
+      {
+        studentName: "Berkinov Ibroxim",
+        grade: "11-D-sinf",
+        achievement: "Sportning boks turi bo‘yicha Sirdaryo viloyati Sport boshqarmasi tomonidan o‘tkazilgan Hudud chempionatida I o‘rinni egallab, I darajali diplom bilan taqdirlandi.",
+        type: "sport",
+        date: "2026-yil 7-10-yanvar",
+        rank: 1
       },
-      supplyDeputy: {
-        role: "Xo'jalik ishlari bo'yicha o'rinbosar",
-        fullName: "O'ralov Komil G'ulomovich",
-        photo: "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=150",
-        education: "O'rta-maxsus (Xovos qishloq xo'jalik texnikumi)",
-        specialty: "Texnik operator",
-        experienceYear: 15,
-        phone: "+998 90 999-88-77",
-        email: "komil.uralov@mail.ru",
-        receptionHours: "Dushanba-Chorshanba: 08:30 - 12:00"
+      {
+        studentName: "Yuldosheva Feruza",
+        grade: "10-A-sinf",
+        achievement: "Respublika miqyosida o‘tkazilgan suzish musobaqasida faxrli 2-o‘rinni egallab, maktabimiz sha’nini munosib himoya qildi.",
+        type: "sport",
+        rank: 2
+      },
+      {
+        studentName: "Kanipov Artur",
+        grade: "11-A-sinf",
+        achievement: "Sportning Tennis turi bo‘yicha kichik o‘smirlar, o‘smirlar va yoshlar o‘rtasida o‘tkazilgan “O‘zbekiston chempionati”da 1-o‘rinni egalladi.",
+        type: "sport",
+        rank: 1
+      },
+      {
+        studentName: "Xo‘jakeldiyeva Diyora",
+        grade: "7-F-sinf",
+        achievement: "Sportning Suzish turi bo‘yicha Hokim olimpiadasida faxrli 1-o‘rinni egalladi.",
+        type: "sport",
+        rank: 1
       }
-    },
-    
-    studentStats: {
-      girls: 272,
-      boys: 310,
-      disabled: 8,
-      sociallyNeedy: 32,
-      temirDaftar: 15,
-      yoshlarDaftar: 22,
-      gradeDistribution: {
-        1: 58,
-        2: 52,
-        3: 55,
-        4: 60,
-        5: 54,
-        6: 51,
-        7: 48,
-        8: 52,
-        9: 49,
-        10: 53,
-        11: 51
-      }
-    },
-    
-    academicStats: {
-      attendanceRate: 91.5,
-      gpa: 3.7,
-      qualityRate: 42.1,
-      educationalEventsCount: 18,
-      giftedStudentsCount: 32,
-      preventionListCount: 4
-    },
-    
-    languages: [
-      { name: "Ingliz", groupsCount: 22, studentsCount: 582, teachersCount: 3, certificateCount: 1 },
-      { name: "Rus", groupsCount: 11, studentsCount: 240, teachersCount: 1, certificateCount: 0 }
     ],
-    
-    deepSubjects: ["Tarix", "Ona tili"],
-    
-    clubs: [
-      { name: "Kutubxonaxonlik va She'riyat", category: "fan", participantsCount: 25, leader: "Dusanova Dilnoza", achievements: "Tuman yosh kitobxon ko'rik-tanlovi 2-o'rni" },
-      { name: "Futbol to'garagi", category: "sport", participantsCount: 45, leader: "Isayev Shavkat", achievements: "Tuman 'Sog'lom avlod' futbol kubogi g'olibi" },
-      { name: "Kompuyter savodxonligi va Web block", category: "it", participantsCount: 18, leader: "Rasulov Otabek", achievements: "Ishlarni boshlash bosqichida" }
-    ],
-    
-    teachers: mockTeachers().slice(1, 4),
-    vacanciesCount: 1,
-    youngSpecialistsCount: 2,
-    mastersCount: 2,
-    phdCount: 0,
-    dscCount: 0,
-    retirementAgeCount: 2,
-    
-    attestationStats: {
-      passedCount: 22,
-      failedCount: 3,
-      averageScore: 68.4
-    },
-    
-    professionalTrainings: {
-      activeCount: 18,
-      expiredCertificatesCount: 4,
-      notTrainedCount: 3,
-      internationalCertificatesCount: 0
-    },
-    
-    graduatesHistory: [
-      { year: 2025, totalGraduates: 48, universityEntered: 18, grantCount: 4, contractCount: 14, foreignUniversityCount: 0, vocationalCount: 18, employedCount: 38, unemployedCount: 10 },
-      { year: 2024, totalGraduates: 52, universityEntered: 16, grantCount: 3, contractCount: 13, foreignUniversityCount: 0, vocationalCount: 22, employedCount: 42, unemployedCount: 10 },
-      { year: 2023, totalGraduates: 44, universityEntered: 11, grantCount: 1, contractCount: 10, foreignUniversityCount: 0, vocationalCount: 20, employedCount: 35, unemployedCount: 9 },
-      { year: 2022, totalGraduates: 50, universityEntered: 12, grantCount: 2, contractCount: 10, foreignUniversityCount: 0, vocationalCount: 24, employedCount: 41, unemployedCount: 9 },
-      { year: 2021, totalGraduates: 45, universityEntered: 9, grantCount: 0, contractCount: 9, foreignUniversityCount: 0, vocationalCount: 26, employedCount: 37, unemployedCount: 8 }
-    ],
-    
-    facilities: {
-      computers: 22,
-      laptops: 4,
-      interactiveBoards: 2,
-      projectors: 4,
-      laboratoriesCount: 1,
-      hasLibrary: true,
-      hasSportHall: true,
-      hasWifi: true,
-      serversCount: 0,
-      equippedRate: 58.0
-    },
-    
-    conditions: {
-      electricityStatus: "Yaxshi",
-      waterStatus: "O'rtacha",
-      heatingStatus: "O'rtacha",
-      hasCanteen: true,
-      hasMedicalRoom: false,
-      hasLibraryAccess: true,
-      internetSpeedMbps: 20
-    },
-    
-    security: {
-      camerasCount: 12,
-      hasGuard: false,
-      hasFireSystem: true,
-      hasEvacuationPlan: true,
-      hasMedicalPoint: false,
-      securityIndex: 65.5
-    },
-    
-    library: {
-      totalBooks: 4800,
-      ebooksCount: 200,
-      readingRating: 6.8
-    },
-    
-    psychology: {
-      hasPsychologist: true,
-      diagnosedStudentsCount: 65,
-      riskGroupCount: 8,
-      monitoringSessionsCount: 12
-    },
-    
-    finance: {
-      budgetAnnualUzs: 1120000000,
-      sponsorFundingUzs: 35000000,
-      expensesYtdUzs: 980000000,
-      needsRepair: true
-    },
-    
-    documents: {
-      charterUrl: "/docs/maktab_ustav_school2.pdf",
-      licenseUrl: "/docs/maktab_litsenziya_school2.pdf",
-      ordersCount: 108,
-      reportsCount: 24
-    }
-  },
-  {
-    id: "school-3",
-    number: "10",
-    name: "Sirdaryo tumani 10-sonli Tabiiy Fanlar va AT ga Ixtisoslashtirilgan Maktab",
-    districtId: "sirdaryo_tuman",
-    address: "Sirdaryo tumani, Alisher Navoiy ko'chasi, 82-uy",
-    phone: "+998 67 375-12-14",
-    email: "sirdaryo_it_maktab10@xtb.uz",
-    website: "https://10it-sirdaryo.uz",
-    latitude: 40.8421,
-    longitude: 68.6641,
-    establishedYear: 2012,
-    capacity: 880,
-    activeStudents: 812,
-    
-    leaders: {
-      director: {
-        role: "Maktab Direktori",
-        fullName: "Fayzullayev Temur Qahramonovich",
-        photo: "https://images.unsplash.com/photo-1500048993953-d23a436266cf?w=150",
-        education: "Oliy (JizDPI Fizika va Astronomiya)",
-        specialty: "Katta o'qituvchi",
-        experienceYear: 16,
-        phone: "+998 90 515-50-60",
-        email: "temur.fayz@mail.ru",
-        receptionHours: "Juma-Shanba: 09:00 - 13:00"
+    graduateCertificateStats: [
+      {
+        grade: "11-sinf",
+        totalGraduates: 102,
+        appliedToOtm: 90,
+        totalCertificates: 86,
+        earlyOtmAdmissionCount: 2,
+        certCount1: 32,
+        certCount2: 14,
+        certCount3: 6,
+        certCount4: 2
       },
-      studyDeputy: {
-        role: "O'quv ishlari bo'yicha o'rinbosar",
-        fullName: "Alimova Dilfuza Mahmudovna",
-        photo: "https://images.unsplash.com/photo-1594744803329-e58b31de215f?w=150",
-        education: "Oliy (GulDU Biologiya va Ekologiya)",
-        specialty: "Oliy toifali pedagog",
-        experienceYear: 19,
-        phone: "+998 93 410-22-33",
-        email: "dilfuza.alimova@gmail.com",
-        receptionHours: "Dushanba-Payshanba: 14:00 - 16:30"
+      {
+        grade: "10-sinf",
+        totalGraduates: 84,
+        appliedToOtm: 0,
+        totalCertificates: 21,
+        earlyOtmAdmissionCount: 0,
+        certCount1: 19,
+        certCount2: 1,
+        certCount3: 0,
+        certCount4: 0
       },
-      spiritualDeputy: {
-        role: "Ma'naviy-ma'rifiy ishlar bo'yicha o'rinbosar",
-        fullName: "Karimov Sherzod Alisherovich",
-        photo: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150",
-        education: "Oliy (Milliy g'oya va psixologiya)",
-        specialty: "Pedagog Psixolog",
-        experienceYear: 9,
-        phone: "+998 95 142-88-99",
-        email: "sherzod.k@mail.uz",
-        receptionHours: "Seshanba-Shanba: 11:00 - 14:00"
+      {
+        grade: "9-sinf",
+        totalGraduates: 90,
+        totalCertificates: 2,
+        certCount1: 2,
+        certCount2: 0,
+        certCount3: 0,
+        certCount4: 0
       },
-      supplyDeputy: {
-        role: "Xo'jalik ishlari bo'yicha o'rinbosar",
-        fullName: "Bekchanov Mansur Shavkatovich",
-        photo: "https://images.unsplash.com/photo-1506803682981-6e718a9dd3ee?w=100",
-        education: "O'rta-maxsus (Toshkent elektrotexnika kolleji)",
-        specialty: "Tizim ma'muri",
-        experienceYear: 6,
-        phone: "+998 90 705-14-14",
-        email: "bekchanov.mans@gmail.com",
-        receptionHours: "Chorshanba: 15:00 - 18:00"
+      {
+        grade: "7-sinf",
+        totalGraduates: 105,
+        totalCertificates: 2,
+        certCount1: 2,
+        certCount2: 0,
+        certCount3: 0,
+        certCount4: 0
       }
-    },
-    
-    studentStats: {
-      girls: 388,
-      boys: 424,
-      disabled: 2,
-      sociallyNeedy: 18,
-      temirDaftar: 4,
-      yoshlarDaftar: 11,
-      gradeDistribution: {
-        1: 72,
-        2: 74,
-        3: 75,
-        4: 78,
-        5: 70,
-        6: 74,
-        7: 72,
-        8: 76,
-        9: 75,
-        10: 74,
-        11: 72
+    ],
+    studentCertificates: [
+      {
+        fullName: "Ergasheva Odina Sherzod qizi",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "24BBA1119857XM",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 52,
+        issueDate: "10.01.2024",
+        validUntil: "09.01.2026"
+      },
+      {
+        fullName: "Xavasov Daler Mirzabekovich",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "25BBA1408343XD",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 53,
+        issueDate: "30.05.2025",
+        validUntil: "29.05.2027"
+      },
+      {
+        fullName: "Xavasov Daler Mirzabekovich",
+        type: "Milliy",
+        name: "Milliy",
+        level: "B",
+        seriesNumber: "UZ26 625206",
+        subject: "Tarix",
+        grade: "11-sinf",
+        score: "55.24",
+        issueDate: "13.02.2026",
+        validUntil: "12.02.2029"
+      },
+      {
+        fullName: "Xavasov Daler Mirzabekovich",
+        type: "Milliy",
+        name: "Milliy",
+        level: "C+",
+        seriesNumber: "UZ26 796693",
+        subject: "Matematika",
+        grade: "11-sinf",
+        score: "50.71",
+        issueDate: "26.03.2026",
+        validUntil: "25.03.2029"
+      },
+      {
+        fullName: "Rasulova Sabrina Otabek Qizi",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "24BBA1286815RS",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 56,
+        issueDate: "20.12.2024",
+        validUntil: "19.12.2026"
+      },
+      {
+        fullName: "Mamatov Islombek Ikrom o'g'li",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B1",
+        seriesNumber: "25BBA1408416MI",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 47,
+        issueDate: "30.05.2025",
+        validUntil: "29.05.2027"
+      },
+      {
+        fullName: "Sultonov Asadbek Sharofiddin",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "25BBA1469429SA",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 59,
+        issueDate: "20.06.2025",
+        validUntil: "19.06.2027"
+      },
+      {
+        fullName: "Ashrabov Elomon Ilxomjonovich",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "25BBA1373366AE",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 55,
+        issueDate: "02.05.2025",
+        validUntil: "01.05.2027"
+      },
+      {
+        fullName: "Rahmatullayev Javohir Dilshod o'g'li",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B1",
+        seriesNumber: "25BBA1408347RJ",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 49,
+        issueDate: "30.05.2025",
+        validUntil: "29.05.2027"
+      },
+      {
+        fullName: "Zeytmambetova Ariana Sherzodovna",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "25BBA1556829ZA",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 54,
+        issueDate: "12.12.2025",
+        validUntil: "11.12.2027"
+      },
+      {
+        fullName: "Norboyeva Nilufar Abduvali qizi",
+        type: "Milliy",
+        name: "Milliy",
+        level: "C",
+        seriesNumber: "UZ25491177",
+        subject: "O'zbek tili va adabiyoti",
+        grade: "11-sinf",
+        score: "48.95",
+        issueDate: "09.12.2025",
+        validUntil: "08.12.2028"
+      },
+      {
+        fullName: "Kamoliddinova Shalola Jahongir qizi",
+        type: "Milliy",
+        name: "Milliy",
+        level: "C+",
+        seriesNumber: "UZ25481162",
+        subject: "O'zbek tili va adabiyoti",
+        grade: "11-sinf",
+        score: "51.86",
+        issueDate: "09.12.2025",
+        validUntil: "08.12.2028"
+      },
+      {
+        fullName: "Odilbekova Samira Zafarjon qizi",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "25BBA1344252OS",
+        subject: "Ingliz tili",
+        grade: "11-sinf",
+        score: 56,
+        issueDate: "19.03.2025",
+        validUntil: "18.03.2027"
+      },
+      {
+        fullName: "Sultonov Ahror Oybekovich",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B1",
+        seriesNumber: "26BBA1644808SA",
+        subject: "Turk tili",
+        grade: "11-sinf",
+        score: 43,
+        issueDate: "13.03.2026",
+        validUntil: "12.03.2028"
+      },
+      {
+        fullName: "Orziqulov Shamshod Sarvar o'g'li",
+        type: "Milliy",
+        name: "Milliy",
+        level: "A",
+        seriesNumber: "UZ26 751227",
+        subject: "Matematika",
+        grade: "11-sinf",
+        score: "66.19",
+        issueDate: "26.03.2026",
+        validUntil: "25.03.2029"
+      },
+      {
+        fullName: "Ashurov Javoxir Julibayevich",
+        type: "SAT",
+        name: "SAT",
+        level: "1290",
+        seriesNumber: "SAT-OFFICIAL",
+        subject: "Matematika & Ingliz tili",
+        grade: "11-sinf",
+        score: "1290",
+        issueDate: "04.10.2025"
+      },
+      {
+        fullName: "Baxodirov Shamsiddin",
+        type: "IELTS",
+        name: "IELTS",
+        level: "C1",
+        seriesNumber: "26UZS14457BAXS004A",
+        subject: "Ingliz tili",
+        grade: "10-sinf",
+        score: "7.0 (C1)",
+        issueDate: "28.05.2026"
+      },
+      {
+        fullName: "Qayumov Qodirbek",
+        type: "Milliy",
+        name: "Milliy",
+        level: "C+",
+        seriesNumber: "UZ26 980319",
+        subject: "O'zbek tili va adabiyoti",
+        grade: "10-sinf",
+        score: "77.63",
+        issueDate: "15.06.2026",
+        validUntil: "14.06.2029"
+      },
+      {
+        fullName: "Xudyberdiyeva Mubina",
+        type: "Milliy",
+        name: "Milliy",
+        level: "B",
+        seriesNumber: "UZ26 10003786",
+        subject: "O'zbek tili va adabiyoti",
+        grade: "10-sinf",
+        score: "88.85",
+        issueDate: "15.06.2026",
+        validUntil: "14.06.2029"
+      },
+      {
+        fullName: "To'ymurodova Jasmina",
+        type: "Milliy",
+        name: "Milliy",
+        level: "B+",
+        seriesNumber: "UZ26 955701",
+        subject: "O'zbek tili va adabiyoti",
+        grade: "10-sinf",
+        score: "96.09",
+        issueDate: "15.06.2026",
+        validUntil: "14.06.2029"
+      },
+      {
+        fullName: "Isroilova Robiyaxon",
+        type: "Milliy",
+        name: "Milliy",
+        level: "B+",
+        seriesNumber: "UZ26 1052432",
+        subject: "O'zbek tili va adabiyoti",
+        grade: "10-sinf",
+        score: "97.92",
+        issueDate: "15.06.2026",
+        validUntil: "14.06.2029"
+      },
+      {
+        fullName: "Djurayeva Samira",
+        type: "Milliy",
+        name: "Milliy",
+        level: "A",
+        seriesNumber: "UZ26 1127322",
+        subject: "Rus tili va adabiyoti",
+        grade: "10-sinf",
+        score: "67.49",
+        issueDate: "15.06.2026",
+        validUntil: "14.06.2029"
+      },
+      {
+        fullName: "Malikov Farrux Anorboy o'g'li",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "25BBA1531951MF",
+        subject: "Ingliz tili",
+        grade: "7-sinf",
+        score: 59,
+        issueDate: "13.11.2025",
+        validUntil: "12.11.2027"
+      },
+      {
+        fullName: "Kamolova Malikaxon Jamoliddin qizi",
+        type: "Milliy",
+        name: "Multilevel",
+        level: "B2",
+        seriesNumber: "25BBA1557307KM",
+        subject: "Ingliz tili",
+        grade: "9-sinf",
+        score: 54,
+        issueDate: "12.12.2025",
+        validUntil: "11.12.2027"
       }
-    },
-    
-    academicStats: {
-      attendanceRate: 96.8,
-      gpa: 4.1,
-      qualityRate: 68.2,
-      educationalEventsCount: 28,
-      giftedStudentsCount: 88,
-      preventionListCount: 1
-    },
-    
-    languages: [
-      { name: "Ingliz", groupsCount: 28, studentsCount: 812, teachersCount: 6, certificateCount: 4 },
-      { name: "Rus", groupsCount: 16, studentsCount: 412, teachersCount: 3, certificateCount: 2 },
-      { name: "Nemis", groupsCount: 4, studentsCount: 85, teachersCount: 1, certificateCount: 0 }
-    ],
-    
-    deepSubjects: ["Biologiya", "Kimyo", "Informatika"],
-    
-    clubs: [
-      { name: "Yosh dasturchilar klubi (Scratch & Python)", category: "it", participantsCount: 45, leader: "Bekchanov Mansur", achievements: "IT-Park viloyat xakatoni finalchisi" },
-      { name: "Yosh Biolog va Ekolog", category: "fan", participantsCount: 32, leader: "Alimova Dilfuza", achievements: "Viloyat 'Ekologiya bilimdonlari' kubogi" },
-      { name: "Shaxmat va darsdan tashqari sport", category: "sport", participantsCount: 40, leader: "Safarov Sardor", achievements: "Tuman birinchiligi g'oliblari" }
-    ],
-    
-    teachers: mockTeachers().slice(0, 3),
-    vacanciesCount: 1,
-    youngSpecialistsCount: 3,
-    mastersCount: 8,
-    phdCount: 1,
-    dscCount: 0,
-    retirementAgeCount: 1,
-    
-    attestationStats: {
-      passedCount: 34,
-      failedCount: 0,
-      averageScore: 82.5
-    },
-    
-    professionalTrainings: {
-      activeCount: 32,
-      expiredCertificatesCount: 1,
-      notTrainedCount: 0,
-      internationalCertificatesCount: 4
-    },
-    
-    graduatesHistory: [
-      { year: 2025, totalGraduates: 72, universityEntered: 48, grantCount: 18, contractCount: 30, foreignUniversityCount: 2, vocationalCount: 14, employedCount: 64, unemployedCount: 8 },
-      { year: 2024, totalGraduates: 68, universityEntered: 42, grantCount: 14, contractCount: 28, foreignUniversityCount: 1, vocationalCount: 16, employedCount: 58, unemployedCount: 10 },
-      { year: 2023, totalGraduates: 70, universityEntered: 40, grantCount: 12, contractCount: 28, foreignUniversityCount: 0, vocationalCount: 18, employedCount: 61, unemployedCount: 9 },
-      { year: 2022, totalGraduates: 65, universityEntered: 32, grantCount: 8, contractCount: 24, foreignUniversityCount: 0, vocationalCount: 20, employedCount: 55, unemployedCount: 10 },
-      { year: 2021, totalGraduates: 75, universityEntered: 34, grantCount: 10, contractCount: 24, foreignUniversityCount: 0, vocationalCount: 25, employedCount: 63, unemployedCount: 12 }
-    ],
-    
-    facilities: {
-      computers: 48,
-      laptops: 12,
-      interactiveBoards: 6,
-      projectors: 10,
-      laboratoriesCount: 3,
-      hasLibrary: true,
-      hasSportHall: true,
-      hasWifi: true,
-      serversCount: 1,
-      equippedRate: 84.0
-    },
-    
-    conditions: {
-      electricityStatus: "Yaxshi",
-      waterStatus: "Yaxshi",
-      heatingStatus: "Yaxshi",
-      hasCanteen: true,
-      hasMedicalRoom: true,
-      hasLibraryAccess: true,
-      internetSpeedMbps: 60
-    },
-    
-    security: {
-      camerasCount: 28,
-      hasGuard: true,
-      hasFireSystem: true,
-      hasEvacuationPlan: true,
-      hasMedicalPoint: true,
-      securityIndex: 88.0
-    },
-    
-    library: {
-      totalBooks: 9800,
-      ebooksCount: 1200,
-      readingRating: 8.2
-    },
-    
-    psychology: {
-      hasPsychologist: true,
-      diagnosedStudentsCount: 180,
-      riskGroupCount: 3,
-      monitoringSessionsCount: 24
-    },
-    
-    finance: {
-      budgetAnnualUzs: 1850000000,
-      sponsorFundingUzs: 120000000,
-      expensesYtdUzs: 1420000000,
-      needsRepair: false
-    },
-    
-    documents: {
-      charterUrl: "/docs/maktab_ustav_school3.pdf",
-      licenseUrl: "/docs/maktab_litsenziya_school3.pdf",
-      ordersCount: 168,
-      reportsCount: 38
-    }
+    ]
   }
 ];
 
@@ -1002,9 +999,7 @@ export const mockKindergartens: KindergartenPassport[] = [
 ];
 
 export const gisMarkers: GISMarker[] = [
-  { id: "m-1", name: "Guliston shahar 1-sonli IDUM", type: "school", latitude: 40.4897, longitude: 68.7845, address: "O'zbekiston shoh ko'chasi, 45-uy", details: "Sig'im: 1200, Sifat ko'rsatkichi: 74.5%" },
-  { id: "m-2", name: "Xovos tumani 4-sonli maktab", type: "school", latitude: 40.1985, longitude: 68.6482, address: "G'alaba qishlog'i", details: "Sig'im: 640, Sifat ko'rsatkichi: 42.1%" },
-  { id: "m-3", name: "Sirdaryo tumani 10-sonli maktab", type: "school", latitude: 40.8421, longitude: 68.6641, address: "Alisher Navoiy ko'chasi, 82-uy", details: "Tabiiy fanlar va ITga ixtisoslashgan, 812 ta o'quvchi." },
+  { id: "m-1", name: "Guliston shahar 7-maktab", type: "school", latitude: 40.4897, longitude: 68.7845, address: "Guliston shahri, Sayxun ko'chasi, 12-uy", details: "Sig'im: 1100, Sifat ko'rsatkichi: 74.5%" },
   { id: "m-4", name: "Guliston shahar 12-sonli DMTT", type: "kindergarten", latitude: 40.5015, longitude: 68.7758, address: "Sayxun ko'chasi, 2-uy", details: "Zukko Bolajon bog'cha, 212 tarbiyalanuvchi." },
   { id: "m-5", name: "Sardoba tumani 3-sonli DMTT", type: "kindergarten", latitude: 40.2114, longitude: 68.4231, address: "Do'stlik ko'chasi, 19-uy", details: "Kamalak bog'cha, 132 tarbiyalanuvchi." },
   { id: "m-6", name: "Sirdaryo IT Park Markazi", type: "it_center", latitude: 40.4930, longitude: 68.7877, address: "Guliston shahar, Mustaqillik ko'chasi", details: "Robototexnika va sun'iy intellekt to'garaklari." },
@@ -1023,197 +1018,7 @@ export const userRoles = [
 ];
 
 export function getSchoolsForDistrict(districtId: string): SchoolPassport[] {
-  const existing = mockSchools.filter(s => s.districtId === districtId);
-  if (existing.length > 0) return existing;
-  
-  const district = districtsData.find(d => d.id === districtId);
-  const districtName = district ? district.name : "Tuman/Shahar";
-  
-  return [
-    {
-      id: `school-dynamic-${districtId}`,
-      number: "17",
-      name: `${districtName} 17-sonli Davlat Umumta'lim Maktabi`,
-      districtId: districtId,
-      address: `${districtName}, Mustaqillik ko'chasi, 12-uy`,
-      phone: "+998 67 250-10-15",
-      email: `${districtId}_school17@xtb.uz`,
-      website: `https://17school-${districtId}.uz`,
-      latitude: 40.45,
-      longitude: 68.55,
-      establishedYear: 2003,
-      capacity: 640,
-      activeStudents: 590,
-      leaders: {
-        director: {
-          role: "Maktab Direktori",
-          fullName: "Hamidov Sardor To'lqinovich",
-          photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
-          education: "Oliy (GulDU Pedagogika)",
-          specialty: "Tarix fani o'qituvchisi",
-          experienceYear: 14,
-          phone: "+998 99 301-44-55",
-          email: "s.hamidov@mail.ru",
-          receptionHours: "Chorshanba: 10:00 - 13:00"
-        },
-        studyDeputy: {
-          role: "O'quv ishlari bo'yicha direktor o'rinbosari",
-          fullName: "Umarova Nargiza Baxtiyorovna",
-          photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
-          education: "Oliy (TDPU Filologiya)",
-          specialty: "Ona tili va adabiyot",
-          experienceYear: 11,
-          phone: "+998 90 120-30-40",
-          email: "n.umarova@inbox.uz",
-          receptionHours: "Dushanba: 14:00 - 16:00"
-        },
-        spiritualDeputy: {
-          role: "Ma'naviy-ma'rifiy ishlar bo'yicha o'rinbosar",
-          fullName: "Xasanov Eldor Alisherovich",
-          photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
-          education: "Oliy (GulDU Milliy g'oya)",
-          specialty: "Tarix va huquq",
-          experienceYear: 7,
-          phone: "+998 91 150-60-70",
-          email: "e.xasanov@mail.ru",
-          receptionHours: "Seshanba: 09:00 - 12:00"
-        },
-        supplyDeputy: {
-          role: "Xo'jalik ishlari bo'yicha o'rinbosar",
-          fullName: "Ergashev Bobur Shavkatovich",
-          photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150",
-          education: "O'rta-maxsus",
-          specialty: "Boshqaruv va texnik ta'minot",
-          experienceYear: 5,
-          phone: "+998 93 111-22-33",
-          email: "b.ergashev@inbox.uz",
-          receptionHours: "Payshanba: 15:00 - 17:00"
-        }
-      },
-      studentStats: {
-        girls: 280,
-        boys: 310,
-        disabled: 4,
-        sociallyNeedy: 15,
-        temirDaftar: 3,
-        yoshlarDaftar: 7,
-        gradeDistribution: {
-          1: 65, 2: 60, 3: 58, 4: 55, 5: 52, 6: 50, 7: 50, 8: 52, 9: 50, 10: 48, 11: 50
-        }
-      },
-      academicStats: {
-        attendanceRate: 94.2,
-        gpa: 4.1,
-        qualityRate: 52.5,
-        educationalEventsCount: 14,
-        giftedStudentsCount: 22,
-        preventionListCount: 2
-      },
-      languages: [
-        { name: "O'zbek tili", groupsCount: 22, studentsCount: 590, teachersCount: 24, certificateCount: 15 }
-      ],
-      deepSubjects: ["Matematika", "Kimyo", "Informatika"],
-      clubs: [
-        { name: "Yosh dasturchilar", category: "it", participantsCount: 20, leader: "Ismoilova N.", achievements: "Viloyat miqyosida sovrinli o'rin" }
-      ],
-      teachers: [
-        {
-          id: `t-dynamic-1-${districtId}`,
-          fullName: "Sodiqova Gulnoza Erkinovna",
-          photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
-          birthDate: "1985-05-12",
-          specialty: "Matematika",
-          experienceYear: 12,
-          pedagogicalExperienceYear: 12,
-          category: "Birinchi",
-          attestationScore: 82,
-          nextAttestationDate: "2027-11-20",
-          awards: ["Tuman XTB Faxriy yorlig'i"],
-          certifications: ["CEFR B2"],
-          scientificPublications: { articles: 2, monographs: 0, guides: 1, patents: 0 },
-          salary: 3800000,
-          lastTrainingDate: "2024-10-01",
-          trainingCourseName: "Zamonaviy matematika metodlari"
-        }
-      ],
-      vacanciesCount: 1,
-      youngSpecialistsCount: 2,
-      mastersCount: 1,
-      phdCount: 0,
-      dscCount: 0,
-      retirementAgeCount: 1,
-      attestationStats: {
-        passedCount: 20,
-        failedCount: 1,
-        averageScore: 78.4
-      },
-      professionalTrainings: {
-        activeCount: 15,
-        expiredCertificatesCount: 2,
-        notTrainedCount: 1,
-        internationalCertificatesCount: 0
-      },
-      graduatesHistory: [
-        { year: 2025, totalGraduates: 45, universityEntered: 18, grantCount: 3, contractCount: 15, foreignUniversityCount: 0, vocationalCount: 15, employedCount: 35, unemployedCount: 10 },
-        { year: 2024, totalGraduates: 42, universityEntered: 15, grantCount: 2, contractCount: 13, foreignUniversityCount: 0, vocationalCount: 16, employedCount: 32, unemployedCount: 10 },
-        { year: 2023, totalGraduates: 40, universityEntered: 12, grantCount: 1, contractCount: 11, foreignUniversityCount: 0, vocationalCount: 18, employedCount: 31, unemployedCount: 9 },
-        { year: 2022, totalGraduates: 38, universityEntered: 10, grantCount: 1, contractCount: 9, foreignUniversityCount: 0, vocationalCount: 20, employedCount: 29, unemployedCount: 9 },
-        { year: 2021, totalGraduates: 35, universityEntered: 8, grantCount: 0, contractCount: 8, foreignUniversityCount: 0, vocationalCount: 22, employedCount: 26, unemployedCount: 9 }
-      ],
-      facilities: {
-        computers: 15,
-        laptops: 2,
-        interactiveBoards: 1,
-        projectors: 2,
-        laboratoriesCount: 1,
-        hasLibrary: true,
-        hasSportHall: true,
-        hasWifi: true,
-        serversCount: 0,
-        equippedRate: 72.0
-      },
-      conditions: {
-        electricityStatus: "Yaxshi",
-        waterStatus: "Yaxshi",
-        heatingStatus: "Yaxshi",
-        hasCanteen: true,
-        hasMedicalRoom: true,
-        hasLibraryAccess: true,
-        internetSpeedMbps: 20
-      },
-      security: {
-        camerasCount: 8,
-        hasGuard: true,
-        hasFireSystem: true,
-        hasEvacuationPlan: true,
-        hasMedicalPoint: true,
-        securityIndex: 85.0
-      },
-      library: {
-        totalBooks: 2200,
-        ebooksCount: 150,
-        readingRating: 7.2
-      },
-      psychology: {
-        hasPsychologist: true,
-        diagnosedStudentsCount: 110,
-        riskGroupCount: 2,
-        monitoringSessionsCount: 5
-      },
-      finance: {
-        budgetAnnualUzs: 820000000,
-        sponsorFundingUzs: 12000000,
-        expensesYtdUzs: 710000000,
-        needsRepair: false
-      },
-      documents: {
-        charterUrl: "/docs/maktab_ustav_dynamic.pdf",
-        licenseUrl: "/docs/maktab_license_dynamic.pdf",
-        ordersCount: 45,
-        reportsCount: 12
-      }
-    }
-  ];
+  return mockSchools.filter(s => s.districtId === districtId);
 }
 
 export function getKindergartensForDistrict(districtId: string): KindergartenPassport[] {
@@ -1280,15 +1085,11 @@ export function getKindergartensForDistrict(districtId: string): KindergartenPas
 }
 
 export function getSchoolImage(schoolId: string): string {
-  if (schoolId.includes("school-1")) {
-    return "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&auto=format&fit=crop&q=80"; // Premium brick school architecture
-  } else if (schoolId.includes("school-2")) {
-    return "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&auto=format&fit=crop&q=80"; // Bright modern multi-story academic complex
-  } else if (schoolId.includes("school-3")) {
-    return "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&auto=format&fit=crop&q=80"; // Beautiful high school courtyard and facade
+  if (schoolId.includes("school-7")) {
+    return "/src/assets/images/guliston_school_7_1783491082335.jpg";
   } else {
-    // Dynamic district schools and backups
-    return "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop&q=80"; // Contemporary campus with library aesthetics
+    // Backup image
+    return "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop&q=80"; 
   }
 }
 

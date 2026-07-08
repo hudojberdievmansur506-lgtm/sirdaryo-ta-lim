@@ -163,13 +163,27 @@ export default function SirdaryoMap({
   };
 
   return (
-    <div id="gis-interactive-map-panel" className="bg-white rounded-3xl p-6 border border-slate-200/90 flex flex-col xl:flex-row gap-6 relative shadow-sm">
+    <div id="gis-interactive-map-panel" className="bg-[#fbfcfa] rounded-3xl p-6 border border-slate-200/90 flex flex-col xl:flex-row gap-6 relative shadow-sm">
       
-      {/* Svg Map Stage */}
-      <div className="flex-1 relative bg-slate-50 rounded-2xl p-4 border border-slate-200/80 min-h-[380px] flex items-center justify-center overflow-hidden shadow-inner">
+      {/* Svg Map Stage with organic leaf background pattern to match the user's uploaded map design */}
+      <div 
+        className="flex-1 relative rounded-2xl p-4 border border-slate-200/80 min-h-[400px] flex items-center justify-center overflow-hidden shadow-sm"
+        style={{
+          backgroundColor: "#f7f9f5",
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%2314b8a6' fill-opacity='0.08'%3E%3Cpath d='M30 20c10-10 25-15 35-5s5 25-5 35S35 45 30 50c-5-5-15-5-25-15s-5-25 5-35c10-10 20 0 20 20zm0 10c-5-5-12-6-16-2s-2 12 3 16 12 2 16-3c2-2 1-11-3-11zm0 0c5-5 12-6 16-2s2 12-3 16c-5 5-12 2-16-3-2-2-1-11 3-11z'/%3E%3Cpath d='M90 80c10-10 25-15 35-5s5 25-5 35-25-5-30-10c-5-5-15-5-25-15s-5-25 5-35c10-10 20 0 20 20zm0 10c-5-5-12-6-16-2s-2 12 3 16 12 2 16-3c2-2 1-11-3-11zm0 0c5-5 12-6 16-2s2 12-3 16c-5 5-12 2-16-3-2-2-1-11 3-11z'/%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundSize: '120px 120px'
+        }}
+      >
         
-        {/* Layer Background Grid Lines */}
-        <div className="absolute inset-0 bg-[radial-gradient(#0e1b2f0a_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+        {/* Absolute header overlay on the left mimicking the uploaded image */}
+        <div className="absolute left-6 top-8 pointer-events-none z-10 hidden md:flex flex-col">
+          <span className="font-sans font-black text-sm md:text-[15px] tracking-wider text-[#008c9e] border-l-[3.5px] border-[#0da1b5] pl-3 leading-snug uppercase">
+            Sirdaryo Viloyati<br />Ma'muriy Hududiy<br />Tuzilishi
+          </span>
+        </div>
+
+        {/* Layer Background Subtle Radial Grid overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(#0e1b2f05_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
         
         <svg 
           viewBox="0 0 420 400" 
@@ -180,14 +194,14 @@ export default function SirdaryoMap({
               const aIsCity = a.id.includes("shahar");
               const bIsCity = b.id.includes("shahar");
               
-              let aPriority = aIsCity ? 1 : 0;
-              let bPriority = bIsCity ? 1 : 0;
+              let aPriority = aIsCity ? 10 : 0;
+              let bPriority = bIsCity ? 10 : 0;
               
-              if (a.id === hoveredDistrict?.id) aPriority += 10;
-              if (b.id === hoveredDistrict?.id) bPriority += 10;
+              if (a.id === hoveredDistrict?.id) aPriority += 1;
+              if (b.id === hoveredDistrict?.id) bPriority += 1;
               
-              if (a.id === selectedDistrict?.id) aPriority += 20;
-              if (b.id === selectedDistrict?.id) bPriority += 20;
+              if (a.id === selectedDistrict?.id) aPriority += 2;
+              if (b.id === selectedDistrict?.id) bPriority += 2;
               
               return aPriority - bPriority;
             })
@@ -201,20 +215,24 @@ export default function SirdaryoMap({
                   key={region.id} 
                   className="cursor-pointer transition-all duration-300 ease-out"
                 >
-                  {/* SVG district boundaries drawing */}
+                  {/* SVG district boundaries drawing using beautiful unified solid turquoise/teal fills */}
                   <polygon
                     points={region.points}
                     strokeLinejoin="round"
-                    className={`transition-all duration-300 ${
-                      isSelected 
-                        ? "fill-blue-600/30 filter drop-shadow-[0_6px_16px_rgba(37,99,235,0.25)]" 
-                        : isHovered 
-                          ? region.hoverColor + " filter drop-shadow-[0_4px_10px_rgba(0,0,0,0.12)]"
-                          : region.color
-                    }`}
+                    className="transition-all duration-300"
                     style={{
-                      stroke: isSelected ? "#2563eb" : isHovered ? "#3b82f6" : "#f8fafc",
-                      strokeWidth: isSelected ? "3.5px" : isHovered ? "3px" : "6.5px",
+                      fill: isSelected 
+                        ? "#0284c7" 
+                        : isHovered 
+                          ? "#00c5e3" 
+                          : "#0da1b5",
+                      stroke: "#ffffff",
+                      strokeWidth: isSelected ? "3px" : isHovered ? "2.5px" : "1.8px",
+                      filter: isSelected 
+                        ? "drop-shadow(0 4px 12px rgba(2,132,199,0.35))" 
+                        : isHovered 
+                          ? "drop-shadow(0 3px 8px rgba(0,197,227,0.25))" 
+                          : "none"
                     }}
                     onClick={() => onSelectDistrict(districtMetric)}
                     onMouseMove={(e) => handleMouseMove(e, region.id)}
@@ -226,30 +244,33 @@ export default function SirdaryoMap({
                     cx={region.labelX} 
                     cy={region.labelY - 5} 
                     r={isSelected ? 6.5 : 5} 
-                    className={`pointer-events-none transition-all duration-300 ${
-                      isSelected 
-                        ? "fill-blue-600 animate-pulse" 
-                        : districtMetric.educationQualityIndex >= 80 
-                          ? "fill-emerald-500" 
-                          : districtMetric.educationQualityIndex >= 75 
-                            ? "fill-blue-500" 
-                            : districtMetric.educationQualityIndex >= 70 
-                              ? "fill-amber-500" 
-                              : "fill-rose-500"
-                    }`}
+                    className="pointer-events-none transition-all duration-300"
                     style={{
+                      fill: isSelected 
+                        ? "#f59e0b" 
+                        : districtMetric.educationQualityIndex >= 80 
+                          ? "#10b981" 
+                          : districtMetric.educationQualityIndex >= 75 
+                            ? "#3b82f6" 
+                            : districtMetric.educationQualityIndex >= 70 
+                              ? "#f59e0b" 
+                              : "#ef4444",
+                      stroke: "#ffffff",
+                      strokeWidth: "1.5px",
                       filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.15))"
                     }}
                   />
   
-                  {/* Micro Label text */}
+                  {/* Micro Label text with white text-shadow stroke overlay for high legibility */}
                   <text
                     x={region.labelX}
                     y={region.labelY + 14}
                     textAnchor="middle"
-                    className={`text-[9.5px] font-black font-sans pointer-events-none transition-all tracking-wide ${
-                      isSelected ? "fill-blue-950 font-extrabold" : "fill-slate-800"
-                    }`}
+                    className="text-[10px] font-black font-sans pointer-events-none transition-all tracking-wide"
+                    style={{
+                      fill: isSelected ? "#0f172a" : "#1e293b",
+                      textShadow: "1px 1px 0px #ffffff, -1px 1px 0px #ffffff, 1px -1px 0px #ffffff, -1px -1px 0px #ffffff"
+                    }}
                   >
                     {districtMetric.name.split(" ")[0]}
                   </text>

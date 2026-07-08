@@ -90,9 +90,7 @@ export default function GISModule({ onSelectSchool, onSelectKindergarten, change
 
   const handleOpenDetailedPassport = (pin: GISMarker) => {
     if (pin.type === "school") {
-      let schoolId = "school-1";
-      if (pin.id === "m-2") schoolId = "school-2";
-      if (pin.id === "m-3") schoolId = "school-3";
+      let schoolId = "school-7";
       
       onSelectSchool(schoolId);
       changeTab("schools");

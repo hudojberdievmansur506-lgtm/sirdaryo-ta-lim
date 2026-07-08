@@ -76,6 +76,41 @@ export interface GraduateHistory {
   unemployedCount: number;
 }
 
+export interface SchoolAchievement {
+  studentName: string;
+  grade: string;
+  achievement: string;
+  type: "academic" | "sport";
+  date?: string;
+  rank: number | string;
+}
+
+export interface StudentCertificate {
+  fullName: string;
+  type: string;
+  name: string;
+  level: string;
+  seriesNumber: string;
+  subject: string;
+  grade: string;
+  score: string | number;
+  issueDate?: string;
+  validUntil?: string;
+  jshir?: string;
+}
+
+export interface GraduateCertificateStats {
+  grade: string;
+  totalGraduates: number;
+  appliedToOtm?: number;
+  totalCertificates: number;
+  earlyOtmAdmissionCount?: number;
+  certCount1: number;
+  certCount2?: number;
+  certCount3?: number;
+  certCount4?: number;
+}
+
 export interface SchoolPassport {
   id: string;
   number: string;
@@ -225,6 +260,26 @@ export interface SchoolPassport {
     ordersCount: number;
     reportsCount: number;
   };
+
+  // Scanned official fields from image
+  locationType?: string;
+  lastRepairedYear?: number;
+  lastRepairedType?: string;
+  buildingStatus?: string;
+  shiftsCount?: number;
+  totalTeachersCount?: number;
+  oliyTeachersCount?: number;
+  specialClassroomsStatus?: string;
+  internalControlStudents?: string[];
+  detailedCameras?: {
+    ptz: number;
+    classrooms: number;
+    corridor: number;
+    outside: number;
+  };
+  achievements?: SchoolAchievement[];
+  studentCertificates?: StudentCertificate[];
+  graduateCertificateStats?: GraduateCertificateStats[];
 }
 
 export interface KindergartenPassport {
