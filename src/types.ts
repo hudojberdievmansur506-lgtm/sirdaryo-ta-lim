@@ -99,6 +99,17 @@ export interface StudentCertificate {
   jshir?: string;
 }
 
+export interface GraduateDetail {
+  fullName: string;
+  city: string;
+  schoolName: string;
+  documentSeries: string;
+  pinfl: string;
+  address: string;
+  phone: string;
+  note: string;
+}
+
 export interface GraduateCertificateStats {
   grade: string;
   totalGraduates: number;
@@ -280,6 +291,7 @@ export interface SchoolPassport {
   achievements?: SchoolAchievement[];
   studentCertificates?: StudentCertificate[];
   graduateCertificateStats?: GraduateCertificateStats[];
+  graduatesList?: GraduateDetail[];
 }
 
 export interface KindergartenPassport {

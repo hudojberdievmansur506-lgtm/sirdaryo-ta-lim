@@ -1,4 +1,5 @@
 import { DistrictMetric, SchoolPassport, KindergartenPassport, GISMarker, Teacher } from "./types";
+import { graduatesData2025 } from "./graduatesData";
 
 export const districtsData: DistrictMetric[] = [
   {
@@ -419,9 +420,7 @@ export const mockSchools: SchoolPassport[] = [
     },
     
     graduatesHistory: [
-      { year: 2025, totalGraduates: 92, universityEntered: 82, grantCount: 38, contractCount: 44, foreignUniversityCount: 10, vocationalCount: 6, employedCount: 88, unemployedCount: 4 },
-      { year: 2024, totalGraduates: 88, universityEntered: 74, grantCount: 32, contractCount: 42, foreignUniversityCount: 8, vocationalCount: 9, employedCount: 82, unemployedCount: 6 },
-      { year: 2023, totalGraduates: 95, universityEntered: 78, grantCount: 28, contractCount: 50, foreignUniversityCount: 5, vocationalCount: 12, employedCount: 88, unemployedCount: 7 }
+      { year: 2025, totalGraduates: 92, universityEntered: 82, grantCount: 38, contractCount: 44, foreignUniversityCount: 10, vocationalCount: 6, employedCount: 88, unemployedCount: 4 }
     ],
     
     facilities: {
@@ -873,7 +872,8 @@ export const mockSchools: SchoolPassport[] = [
         issueDate: "12.12.2025",
         validUntil: "11.12.2027"
       }
-    ]
+    ],
+    graduatesList: graduatesData2025
   }
 ];
 

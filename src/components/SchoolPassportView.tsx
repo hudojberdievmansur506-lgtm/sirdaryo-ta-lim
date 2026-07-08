@@ -37,7 +37,7 @@ import {
   Filter,
   CheckCircle2
 } from "lucide-react";
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend, ComposedChart, Line } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend, ComposedChart, Line, Cell } from "recharts";
 
 interface SchoolPassportViewProps {
   school: SchoolPassport;
@@ -51,6 +51,54 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
   const [certSearch, setCertSearch] = useState("");
   const [certGradeFilter, setCertGradeFilter] = useState("all");
   const [certSubjectFilter, setCertSubjectFilter] = useState("all");
+
+  // State for graduates list section (2024-2025)
+  const [gradSearch, setGradSearch] = useState("");
+  const [gradOutcomeFilter, setGradOutcomeFilter] = useState("all");
+  const [gradPage, setGradPage] = useState(1);
+  const itemsPerPage = 15;
+
+  const graduatesList = school.graduatesList || [];
+
+  const filteredGraduates = graduatesList.filter(g => {
+    const searchLower = gradSearch.toLowerCase();
+    const matchesSearch = g.fullName.toLowerCase().includes(searchLower) ||
+                          g.pinfl.toLowerCase().includes(searchLower) ||
+                          g.documentSeries.toLowerCase().includes(searchLower) ||
+                          g.note.toLowerCase().includes(searchLower);
+    
+    if (!matchesSearch) return false;
+
+    if (gradOutcomeFilter === "all") return true;
+    const noteLower = g.note.toLowerCase();
+    if (gradOutcomeFilter === "otm") {
+      return noteLower.includes("universiteti") || 
+             noteLower.includes("instituti") || 
+             noteLower.includes("college") || 
+             noteLower.includes("university") || 
+             noteLower.includes("gdu") || 
+             noteLower.includes("akademiyasi");
+    }
+    if (gradOutcomeFilter === "monomarkaz") {
+      return noteLower.includes("monomarkaz");
+    }
+    if (gradOutcomeFilter === "working") {
+      return noteLower.includes("ishchi") || 
+             noteLower.includes("ishlaydi") || 
+             noteLower.includes("sotuvchi") || 
+             noteLower.includes("zavodda");
+    }
+    if (gradOutcomeFilter === "other") {
+      const isOtm = noteLower.includes("universiteti") || noteLower.includes("instituti") || noteLower.includes("college") || noteLower.includes("university") || noteLower.includes("gdu") || noteLower.includes("akademiyasi");
+      const isMono = noteLower.includes("monomarkaz");
+      const isWork = noteLower.includes("ishchi") || noteLower.includes("ishlaydi") || noteLower.includes("sotuvchi") || noteLower.includes("zavodda");
+      return !isOtm && !isMono && !isWork;
+    }
+    return true;
+  });
+
+  const totalGradPages = Math.ceil(filteredGraduates.length / itemsPerPage);
+  const paginatedGraduates = filteredGraduates.slice((gradPage - 1) * itemsPerPage, gradPage * itemsPerPage);
 
   // Summing student counts for chart representation
   const gradeChartData = Object.entries(school.studentStats.gradeDistribution).map(([grade, count]) => ({
@@ -175,125 +223,6 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
         {innerTab === "general" && (
           <div id="school-tab-general-content" className="space-y-6">
             
-            {/* OFFICIAL DOCUMENT SCAN DATA (MAPPED FROM IMAGE) */}
-            {school.lastRepairedYear && (
-              <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 shadow-md border border-slate-800 space-y-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
-                  <FileSpreadsheet className="w-48 h-48" />
-                </div>
-                
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4 relative z-10">
-                  <div>
-                    <span className="text-[10px] uppercase font-mono font-bold tracking-widest bg-blue-500/20 text-blue-300 py-1 px-3 rounded-full border border-blue-500/30">
-                      RASMIY SKANERLANGAN HUJJAT (7-MAKTAB)
-                    </span>
-                    <h3 className="text-lg font-extrabold font-sans mt-2 tracking-tight">
-                      Maktab Pasportining Tasdiqlangan Hujjatli Ma'lumotlari
-                    </h3>
-                  </div>
-                  <div className="text-[11px] font-mono font-medium text-slate-300">
-                    Sohasi: 2026-yil monitoringi
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-                  
-                  {/* Item 1: Building state */}
-                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-2 bg-blue-500/20 text-blue-300 rounded-xl">
-                        <Building2 className="w-4 h-4" />
-                      </div>
-                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Binoning Holati</span>
-                    </div>
-                    <div className="space-y-1 text-xs">
-                      <p className="text-slate-300">Qurilgan yili: <strong className="text-white font-extrabold">{school.establishedYear}-yil</strong></p>
-                      {school.locationType && (
-                        <p className="text-slate-300">Joylashuvi: <strong className="text-white font-extrabold">{school.locationType}</strong></p>
-                      )}
-                      <p className="text-slate-300">Oxirgi ta'mirlash: <strong className="text-white font-extrabold">{school.lastRepairedYear}-y. ({school.lastRepairedType})</strong></p>
-                      <p className="text-slate-300">Bino holati: <strong className={`${school.buildingStatus?.toLowerCase() === "ta'mirlanmoqda" ? "text-amber-400 animate-pulse" : "text-emerald-400"} font-extrabold uppercase`}>{school.buildingStatus}</strong></p>
-                    </div>
-                  </div>
-
-                  {/* Item 2: Capacity & shifts */}
-                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-2 bg-indigo-500/20 text-indigo-300 rounded-xl">
-                        <Activity className="w-4 h-4" />
-                      </div>
-                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Smena va Quvvat</span>
-                    </div>
-                    <div className="space-y-1 text-xs">
-                      <p className="text-slate-300">O'quvchi o'rni: <strong className="text-white font-extrabold">{school.capacity} o'rin</strong></p>
-                      <p className="text-slate-300">O'quvchilar soni: <strong className="text-white font-extrabold">{school.activeStudents} nafar</strong></p>
-                      <p className="text-slate-300">Navbatlilik (Smena): <strong className="text-amber-400 font-extrabold">{school.shiftsCount} navbatda o'qitiladi</strong></p>
-                    </div>
-                  </div>
-
-                  {/* Item 3: Classrooms & Tech */}
-                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-2 bg-purple-500/20 text-purple-300 rounded-xl">
-                        <Wrench className="w-4 h-4" />
-                      </div>
-                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Sinflar va Xonalar</span>
-                    </div>
-                    <div className="space-y-1 text-xs">
-                      <p className="text-slate-300">O'quv sinflari jami: <strong className="text-white font-extrabold">44 ta sinf (1.5 koeffitsiyent)</strong></p>
-                      <p className="text-slate-300">Ta'lim tili: <strong className="text-white font-extrabold">Rus va O'zbek tili</strong></p>
-                      <p className="text-slate-300">Maxsus fan xonalari: <strong className="text-rose-400 font-extrabold uppercase">{school.specialClassroomsStatus}</strong></p>
-                    </div>
-                  </div>
-
-                  {/* Item 4: Cameras details */}
-                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl space-y-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-2 bg-emerald-500/20 text-emerald-300 rounded-xl">
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <span className="text-xs font-bold text-slate-200 font-mono tracking-wide uppercase">Kameralar Monitoringi</span>
-                    </div>
-                    {school.detailedCameras && (
-                      <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-300 font-semibold font-mono">
-                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
-                          PTZ: <strong className="text-white font-bold block">{school.detailedCameras.ptz} dona</strong>
-                        </div>
-                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
-                          Sinfda: <strong className="text-white font-bold block">{school.detailedCameras.classrooms} dona</strong>
-                        </div>
-                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
-                          Yo'lakda: <strong className="text-white font-bold block">{school.detailedCameras.corridor} dona</strong>
-                        </div>
-                        <div className="bg-white/5 p-1 rounded border border-white/5 text-center">
-                          Tashqarida: <strong className="text-white font-bold block">{school.detailedCameras.outside} dona</strong>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                </div>
-
-                {/* Problems on internal control */}
-                {school.internalControlStudents && school.internalControlStudents.length > 0 && (
-                  <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs relative z-10">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                      <span className="font-bold text-rose-300 font-mono uppercase tracking-wider">Ichki nazoratda turuvchi o'quvchilar (Muammolar):</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {school.internalControlStudents.map((stud, idx) => (
-                        <span key={idx} className="bg-rose-500/20 border border-rose-500/30 text-rose-200 py-1 px-3 rounded-lg font-bold">
-                          {idx + 1}. {stud}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-              </div>
-            )}
-
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Box 1: Quick details */}
@@ -321,6 +250,12 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
                     <span className="font-mono text-slate-800">Coordinates: {school.latitude}, {school.longitude}</span>
                   </div>
+                  {school.locationType && (
+                    <div className="flex items-center gap-3 pt-2.5 border-t border-slate-100 mt-2">
+                      <Building2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span className="text-slate-800 font-sans font-semibold">Joylashuv turi: <strong className="font-extrabold">{school.locationType}</strong></span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -340,6 +275,10 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                     <span className="font-bold text-slate-800">{school.activeStudents} nafar</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
+                    <span className="text-slate-500">Navbatlilik (Smena):</span>
+                    <span className="font-bold text-slate-800 font-mono">{school.shiftsCount} navbat</span>
+                  </div>
+                  <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-500">Jihozlanganlik foizi:</span>
                     <span className="font-bold text-emerald-600">{school.facilities.equippedRate}%</span>
                   </div>
@@ -347,6 +286,26 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                     <span className="text-slate-500">Xavfsizlik darajasi indexi:</span>
                     <span className="font-bold text-blue-600">{school.security.securityIndex}%</span>
                   </div>
+
+                  {school.detailedCameras && (
+                    <div className="pt-2.5 border-t border-slate-100 mt-2">
+                      <p className="text-[10px] text-slate-400 font-bold font-mono uppercase tracking-wider mb-2">Kameralar monitoringi:</p>
+                      <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono text-slate-600">
+                        <div className="bg-slate-50 p-1.5 rounded border border-slate-100">
+                          PTZ: <strong className="text-slate-800 font-bold block">{school.detailedCameras.ptz} dona</strong>
+                        </div>
+                        <div className="bg-slate-50 p-1.5 rounded border border-slate-100">
+                          Sinfda: <strong className="text-slate-800 font-bold block">{school.detailedCameras.classrooms} dona</strong>
+                        </div>
+                        <div className="bg-slate-50 p-1.5 rounded border border-slate-100">
+                          Yo'lakda: <strong className="text-slate-800 font-bold block">{school.detailedCameras.corridor} dona</strong>
+                        </div>
+                        <div className="bg-slate-50 p-1.5 rounded border border-slate-100">
+                          Tashqarida: <strong className="text-slate-800 font-bold block">{school.detailedCameras.outside} dona</strong>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -373,6 +332,13 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                     <span className="text-slate-500">Profilaktik hisobda:</span>
                     <span className="font-bold font-mono text-rose-600">{school.academicStats.preventionListCount} nafar</span>
                   </div>
+
+                  {school.specialClassroomsStatus && (
+                    <div className="flex justify-between items-center text-xs pt-1.5 border-t border-slate-100 mt-1.5">
+                      <span className="text-slate-500">Maxsus fan xonalari:</span>
+                      <span className="font-bold text-slate-850 text-right">{school.specialClassroomsStatus}</span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -425,9 +391,7 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                   </tbody>
                 </table>
               </div>
-            </div>
-
-            {/* Graduate graph tracking (Last 5 years) */}
+            </div>            {/* Graduate graph tracking */}
             <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
               
               {/* Card Header & Average Highlights */}
@@ -435,7 +399,9 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                 <div>
                   <h4 className="text-base font-extrabold text-slate-900 font-sans tracking-tight flex items-center gap-2">
                     <GraduationCap className="w-5 h-5 text-indigo-600" />
-                    Oxirgi 5 Yillik Bitiruvchilar Dinamikasi va OTMga Kirish Tahlili
+                    {school.graduatesHistory.length > 1 
+                      ? "Bitiruvchilar Dinamikasi va OTMga Kirish Tahlili" 
+                      : "Bitiruvchilarning OTMga Kirish va Bandlik Tahlili"}
                   </h4>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Oliy ta'lim muassasalariga qabul ko'rsatkichlari, grantlar, shartnomalar va bandlik monitoringi
@@ -447,13 +413,15 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                   <div className="py-2 px-3.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2">
                     <Percent className="w-4 h-4 text-emerald-600" />
                     <div className="text-left">
-                      <p className="text-[9px] uppercase font-bold tracking-wider text-slate-400 font-mono">5 YILLIK O'RTACHA</p>
+                      <p className="text-[9px] uppercase font-bold tracking-wider text-slate-400 font-mono">
+                        {school.graduatesHistory.length > 1 ? "O'RTACHA KIRISH FOIZI" : "OTMga KIRISH ULUSHI"}
+                      </p>
                       <p className="text-xs font-extrabold font-mono text-emerald-700">
                         {(school.graduatesHistory.reduce((sum, item) => sum + (item.universityEntered / item.totalGraduates * 100), 0) / school.graduatesHistory.length).toFixed(1)}%
                       </p>
                     </div>
                   </div>
-                  {(() => {
+                  {school.graduatesHistory.length > 1 && (() => {
                     const best = [...school.graduatesHistory].map(g => ({
                       year: g.year,
                       rate: (g.universityEntered / g.totalGraduates * 100)
@@ -473,82 +441,141 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                 </div>
               </div>
 
-              {/* Interactive timeline switcher */}
-              <div className="flex items-center justify-between bg-zinc-50/80 border border-slate-200 rounded-2xl p-2 max-w-full overflow-x-auto gap-2">
-                <span className="text-[10px] uppercase font-mono font-bold text-slate-450 px-3 whitespace-nowrap shrink-0">TAHLIL YILINI TANLANG:</span>
-                <div className="flex gap-1">
-                  {school.graduatesHistory.map(item => {
-                    const isSelected = item.year === selectedYear;
-                    return (
-                      <button
-                        type="button"
-                        key={item.year}
-                        onClick={() => setActiveGradYear(item.year)}
-                        className={`py-1.5 px-4 font-mono text-xs font-extrabold rounded-xl cursor-pointer transition-all ${
-                          isSelected
-                            ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md font-black"
-                            : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
-                        }`}
-                      >
-                        {item.year}-yil
-                      </button>
-                    );
-                  })}
+              {/* Interactive timeline switcher (Only shown if multiple years exist) */}
+              {school.graduatesHistory.length > 1 && (
+                <div className="flex items-center justify-between bg-zinc-50/80 border border-slate-200 rounded-2xl p-2 max-w-full overflow-x-auto gap-2">
+                  <span className="text-[10px] uppercase font-mono font-bold text-slate-450 px-3 whitespace-nowrap shrink-0">TAHLIL YILINI TANLANG:</span>
+                  <div className="flex gap-1">
+                    {school.graduatesHistory.map(item => {
+                      const isSelected = item.year === selectedYear;
+                      return (
+                        <button
+                          type="button"
+                          key={item.year}
+                          onClick={() => setActiveGradYear(item.year)}
+                          className={`py-1.5 px-4 font-mono text-xs font-extrabold rounded-xl cursor-pointer transition-all ${
+                            isSelected
+                              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md font-black"
+                              : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                          }`}
+                        >
+                          {item.year}-yil
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Grid content */}
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
                 
                 {/* Chart Column (lg:col-span-3) */}
                 <div className="lg:col-span-3 border border-slate-150 rounded-2xl p-4 bg-slate-50/30 flex flex-col justify-between">
-                  <div>
-                    <h5 className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest mb-1.5">GRAFIK TAHLIL (YILMA-YIL SOLISHTIRISH)</h5>
-                    <p className="text-[10px] text-slate-400 font-medium mb-3">Ustunlardan birini bosing - o'sha yilning to'liq tahlili o'ng tarafdagi panelda yangilanadi.</p>
-                  </div>
-                  
-                  {/* Styled bar chart */}
-                  <div className="h-[230px] w-full mt-2">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart 
-                        data={school.graduatesHistory} 
-                        onClick={(data) => {
-                          if (data && data.activeLabel) {
-                            const y = Number(data.activeLabel);
-                            if (school.graduatesHistory.some(g => g.year === y)) {
-                              setActiveGradYear(y);
-                            }
-                          }
-                        }}
-                        margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                        <XAxis dataKey="year" stroke="#475569" fontSize={11} fontWeight={700} />
-                        <YAxis stroke="#475569" fontSize={11} fontWeight={700} />
-                        <Tooltip 
-                          cursor={{ fill: '#f1f5f9', opacity: 0.8 }}
-                          content={({ active, payload }) => {
-                            if (active && payload && payload.length) {
-                              const item = payload[0].payload;
-                              return (
-                                <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-md text-xs space-y-1.5 font-sans">
-                                  <p className="font-extrabold text-slate-900 border-b border-slate-100 pb-1 mb-1 font-mono">{item.year}-yil</p>
-                                  <p className="text-slate-600 flex justify-between gap-4 font-semibold">Jami bitiruvchi: <strong className="text-slate-800 font-mono font-black">{item.totalGraduates} o'quvchi</strong></p>
-                                  <p className="text-emerald-700 flex justify-between gap-4 font-semibold">OTMga kirgan: <strong className="text-emerald-850 font-mono font-black">{item.universityEntered} o'quvchi</strong></p>
-                                  <p className="text-indigo-700 flex justify-between gap-4 font-semibold">Kollej/Texnikum: <strong className="text-indigo-850 font-mono font-black">{item.vocationalCount} o'quvchi</strong></p>
-                                  <p className="text-blue-700 flex justify-between gap-4 font-semibold">Ishchi (Band): <strong className="text-blue-850 font-mono font-black">{item.employedCount} o'quvchi</strong></p>
-                                </div>
-                              );
-                            }
-                            return null;
-                          }}
-                        />
-                        <Legend iconType="circle" wrapperStyle={{ fontSize: '10px', fontWeight: 'bold', paddingTop: '10px' }} />
-                        <Bar dataKey="totalGraduates" fill="#4f46e5" activeBar={{ fill: '#3730a3' }} radius={[6, 6, 0, 0]} name="Jami Bitiruvchilar" maxBarSize={30} />
-                        <Bar dataKey="universityEntered" fill="#10b981" activeBar={{ fill: '#047857' }} radius={[6, 6, 0, 0]} name="OTMga Kirganlar" maxBarSize={30} />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
+                  {school.graduatesHistory.length === 1 ? (
+                    <>
+                      <div>
+                        <h5 className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest mb-1.5">BITIRUVCHILARNING YO'NALISHLARI TAHSILLARI (2025-YIL)</h5>
+                        <p className="text-[10px] text-slate-400 font-medium mb-3">2025-yil bitiruvchilarining bandlik, oliy ta'lim va kasb-hunarga yo'naltirilganligi taqsimoti.</p>
+                      </div>
+                      
+                      <div className="h-[230px] w-full mt-2">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart 
+                            data={[
+                              { name: "Jami", Soni: selectedYearData.totalGraduates, fill: "#4f46e5" },
+                              { name: "OTMga Kirganlar", Soni: selectedYearData.universityEntered, fill: "#10b981" },
+                              { name: "Kollej/Texnikum", Soni: selectedYearData.vocationalCount, fill: "#3b82f6" },
+                              { name: "Ishchi (Band)", Soni: selectedYearData.employedCount, fill: "#8b5cf6" },
+                              { name: "Boshqa / Band emas", Soni: selectedYearData.unemployedCount, fill: "#f59e0b" }
+                            ]}
+                            margin={{ top: 15, right: 10, left: -20, bottom: 5 }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                            <XAxis dataKey="name" stroke="#475569" fontSize={9} fontWeight={700} />
+                            <YAxis stroke="#475569" fontSize={11} fontWeight={700} />
+                            <Tooltip 
+                              cursor={{ fill: '#f1f5f9', opacity: 0.8 }}
+                              content={({ active, payload }) => {
+                                if (active && payload && payload.length) {
+                                  const item = payload[0].payload;
+                                  return (
+                                    <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-md text-xs font-sans font-semibold">
+                                      <p className="text-slate-900">{item.name}: <strong className="text-indigo-600 font-mono font-black">{item.Soni} nafar</strong></p>
+                                    </div>
+                                  );
+                                }
+                                return null;
+                              }}
+                            />
+                            <Bar dataKey="Soni" radius={[6, 6, 0, 0]} maxBarSize={35}>
+                              {
+                                [
+                                  { fill: "#4f46e5" },
+                                  { fill: "#10b981" },
+                                  { fill: "#3b82f6" },
+                                  { fill: "#8b5cf6" },
+                                  { fill: "#f59e0b" }
+                                ].map((entry, index) => (
+                                  <Cell key={`cell-${index}`} fill={entry.fill} />
+                                ))
+                              }
+                            </Bar>
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        <h5 className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest mb-1.5">GRAFIK TAHLIL (YILMA-YIL SOLISHTIRISH)</h5>
+                        <p className="text-[10px] text-slate-400 font-medium mb-3">Ustunlardan birini bosing - o'sha yilning to'liq tahlili o'ng tarafdagi panelda yangilanadi.</p>
+                      </div>
+                      
+                      {/* Styled bar chart */}
+                      <div className="h-[230px] w-full mt-2">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart 
+                            data={school.graduatesHistory} 
+                            onClick={(data) => {
+                              if (data && data.activeLabel) {
+                                const y = Number(data.activeLabel);
+                                if (school.graduatesHistory.some(g => g.year === y)) {
+                                  setActiveGradYear(y);
+                                }
+                              }
+                            }}
+                            margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                            <XAxis dataKey="year" stroke="#475569" fontSize={11} fontWeight={700} />
+                            <YAxis stroke="#475569" fontSize={11} fontWeight={700} />
+                            <Tooltip 
+                              cursor={{ fill: '#f1f5f9', opacity: 0.8 }}
+                              content={({ active, payload }) => {
+                                if (active && payload && payload.length) {
+                                  const item = payload[0].payload;
+                                  return (
+                                    <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-md text-xs space-y-1.5 font-sans">
+                                      <p className="font-extrabold text-slate-900 border-b border-slate-100 pb-1 mb-1 font-mono">{item.year}-yil</p>
+                                      <p className="text-slate-600 flex justify-between gap-4 font-semibold">Jami bitiruvchi: <strong className="text-slate-800 font-mono font-black">{item.totalGraduates} o'quvchi</strong></p>
+                                      <p className="text-emerald-700 flex justify-between gap-4 font-semibold">OTMga kirgan: <strong className="text-emerald-850 font-mono font-black">{item.universityEntered} o'quvchi</strong></p>
+                                      <p className="text-indigo-700 flex justify-between gap-4 font-semibold">Kollej/Texnikum: <strong className="text-indigo-850 font-mono font-black">{item.vocationalCount} o'quvchi</strong></p>
+                                      <p className="text-blue-700 flex justify-between gap-4 font-semibold">Ishchi (Band): <strong className="text-blue-850 font-mono font-black">{item.employedCount} o'quvchi</strong></p>
+                                    </div>
+                                  );
+                                }
+                                return null;
+                              }}
+                            />
+                            <Legend iconType="circle" wrapperStyle={{ fontSize: '10px', fontWeight: 'bold', paddingTop: '10px' }} />
+                            <Bar dataKey="totalGraduates" fill="#4f46e5" activeBar={{ fill: '#3730a3' }} radius={[6, 6, 0, 0]} name="Jami Bitiruvchilar" maxBarSize={30} />
+                            <Bar dataKey="universityEntered" fill="#10b981" activeBar={{ fill: '#047857' }} radius={[6, 6, 0, 0]} name="OTMga Kirganlar" maxBarSize={30} />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 {/* Selected Year Interactive Bento (lg:col-span-2) */}
@@ -680,6 +707,184 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                   </div>
                 </div>
               )}
+
+              {/* BITIRUVCHILAR RO'YXATI (OTM, KOLLEJ, MONOMARKAZ VA ISHCHILAR) */}
+              {graduatesList.length > 0 && (
+                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6 mt-6">
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900 font-sans tracking-tight flex items-center gap-2">
+                        <GraduationCap className="w-5 h-5 text-indigo-600" />
+                        Bitiruvchilarning Kelgusi Ta'lim va Bandlik Ma'lumotlari (2024-2025 o'quv yili)
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 font-semibold">
+                        Guliston shahar 7-sonli maktab bitiruvchilarining OTMga kirish, monomarkazda kasb o'rganish va bandlik ko'rsatkichlari ro'yxati
+                      </p>
+                    </div>
+                    <div className="text-xs font-bold font-mono py-1 px-3 bg-slate-100 border border-slate-200 rounded-lg text-slate-700 shrink-0">
+                      Bitiruvchilar soni: {filteredGraduates.length} / {graduatesList.length}
+                    </div>
+                  </div>
+
+                  {/* Filters Row */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {/* Search bar */}
+                    <div className="relative">
+                      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Bitiruvchi ismi, JShShIR yoki izoh bo'yicha qidirish..."
+                        value={gradSearch}
+                        onChange={(e) => {
+                          setGradSearch(e.target.value);
+                          setGradPage(1);
+                        }}
+                        className="w-full pl-10 pr-4 py-2 bg-slate-50/50 hover:bg-slate-50 focus:bg-white text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-slate-800"
+                      />
+                    </div>
+
+                    {/* Outcome dropdown */}
+                    <div className="relative">
+                      <select
+                        value={gradOutcomeFilter}
+                        onChange={(e) => {
+                          setGradOutcomeFilter(e.target.value);
+                          setGradPage(1);
+                        }}
+                        className="w-full px-4 py-2 bg-slate-50/50 hover:bg-slate-50 focus:bg-white text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-slate-800 appearance-none cursor-pointer"
+                      >
+                        <option value="all">Barcha bandlik / ta'lim statuslari (Barchasi)</option>
+                        <option value="otm">Oliy ta'lim muassasalariga (OTM) kirganlar</option>
+                        <option value="monomarkaz">Monomarkazda kasb o'rganayotganlar</option>
+                        <option value="working">Ishchi sifatida band bo'lganlar</option>
+                        <option value="other">Boshqa statusdagi bitiruvchilar</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Table list */}
+                  {paginatedGraduates.length > 0 ? (
+                    <div className="space-y-4">
+                      <div className="overflow-x-auto rounded-xl border border-slate-200">
+                        <table className="w-full text-xs text-left border-collapse">
+                          <thead>
+                            <tr className="bg-zinc-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-mono text-[10px]">
+                              <th className="p-3.5 text-center">№</th>
+                              <th className="p-3.5">F.I.O. (Full Name)</th>
+                              <th className="p-3.5">Hudud / Maktab</th>
+                              <th className="p-3.5">Xujjat (Passport / JShShIR)</th>
+                              <th className="p-3.5">Yashash Manzili</th>
+                              <th className="p-3.5">Telefon</th>
+                              <th className="p-3.5">Kelgusi Yo'nalish / Izoh</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                            {paginatedGraduates.map((grad, idx) => {
+                              const actualIdx = (gradPage - 1) * itemsPerPage + idx + 1;
+                              const isOtm = grad.note.toLowerCase().includes("universiteti") || 
+                                            grad.note.toLowerCase().includes("instituti") || 
+                                            grad.note.toLowerCase().includes("college") || 
+                                            grad.note.toLowerCase().includes("university") || 
+                                            grad.note.toLowerCase().includes("gdu") || 
+                                            grad.note.toLowerCase().includes("akademiyasi");
+                              const isMono = grad.note.toLowerCase().includes("monomarkaz");
+                              const isWork = grad.note.toLowerCase().includes("ishchi") || 
+                                            grad.note.toLowerCase().includes("ishlaydi") || 
+                                            grad.note.toLowerCase().includes("sotuvchi") || 
+                                            grad.note.toLowerCase().includes("zavodda");
+
+                              return (
+                                <tr key={idx} className="hover:bg-slate-50/50">
+                                  <td className="p-3.5 text-center font-mono text-slate-400">{actualIdx}</td>
+                                  <td className="p-3.5 font-bold text-slate-900">{grad.fullName}</td>
+                                  <td className="p-3.5">
+                                    <div className="space-y-0.5">
+                                      <p className="text-slate-800">{grad.city}</p>
+                                      <p className="text-[10px] text-slate-400 font-normal">{grad.schoolName}</p>
+                                    </div>
+                                  </td>
+                                  <td className="p-3.5 font-mono">
+                                    <div className="space-y-0.5">
+                                      <p className="text-slate-700">{grad.documentSeries}</p>
+                                      <p className="text-[10px] text-slate-400 font-normal">PINFL: {grad.pinfl}</p>
+                                    </div>
+                                  </td>
+                                  <td className="p-3.5 text-slate-600 font-normal max-w-[200px] truncate" title={grad.address}>
+                                    {grad.address || "Kiritilmagan"}
+                                  </td>
+                                  <td className="p-3.5 font-mono text-slate-600">{grad.phone}</td>
+                                  <td className="p-3.5">
+                                    <span className={`inline-block py-1 px-2.5 rounded-lg text-[10px] font-bold border ${
+                                      isOtm 
+                                        ? "bg-emerald-50 text-emerald-800 border-emerald-200" 
+                                        : isMono 
+                                          ? "bg-blue-50 text-blue-800 border-blue-200"
+                                          : isWork
+                                            ? "bg-purple-50 text-purple-800 border-purple-200"
+                                            : "bg-slate-100 text-slate-800 border-slate-200"
+                                    }`}>
+                                      {grad.note}
+                                    </span>
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Pagination Controls */}
+                      {totalGradPages > 1 && (
+                        <div className="flex items-center justify-between border-t border-slate-150 pt-4">
+                          <p className="text-xs text-slate-500 font-semibold">
+                            Jami {filteredGraduates.length} bitiruvchidan { (gradPage - 1) * itemsPerPage + 1 }-{ Math.min(gradPage * itemsPerPage, filteredGraduates.length) } oralig'i ko'rsatilmoqda
+                          </p>
+                          <div className="flex gap-1.5">
+                            <button
+                              type="button"
+                              disabled={gradPage === 1}
+                              onClick={() => setGradPage(prev => Math.max(prev - 1, 1))}
+                              className="px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-bold hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer transition-colors"
+                            >
+                              Oldingi
+                            </button>
+                            {Array.from({ length: totalGradPages }).map((_, i) => {
+                              const pageNum = i + 1;
+                              const isCurrent = pageNum === gradPage;
+                              return (
+                                <button
+                                  type="button"
+                                  key={pageNum}
+                                  onClick={() => setGradPage(pageNum)}
+                                  className={`w-8 h-8 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                                    isCurrent
+                                      ? "bg-indigo-600 text-white shadow-sm"
+                                      : "border border-slate-200 hover:bg-slate-50"
+                                  }`}
+                                >
+                                  {pageNum}
+                                </button>
+                              );
+                            })}
+                            <button
+                              type="button"
+                              disabled={gradPage === totalGradPages}
+                              onClick={() => setGradPage(prev => Math.min(prev + 1, totalGradPages))}
+                              className="px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-bold hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer transition-colors"
+                            >
+                              Keyingi
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="p-12 text-center border border-dashed border-slate-200 rounded-3xl bg-slate-50/50">
+                      <p className="text-xs font-semibold text-slate-450">Kiritilgan qidiruv parametrlariga mos bitiruvchi ma'lumotlari topilmadi.</p>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -793,6 +998,28 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
               </div>
 
             </div>
+
+            {school.internalControlStudents && school.internalControlStudents.length > 0 && (
+              <div className="bg-red-50/40 border border-red-200/60 p-5 rounded-2xl space-y-3 shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0" />
+                  <h4 className="text-xs font-black font-mono text-slate-700 uppercase tracking-wider">
+                    Profilaktika va Ichki Nazoratda Turuvchi O'quvchilar (Monitoring)
+                  </h4>
+                </div>
+                <p className="text-[11px] text-slate-500 font-semibold leading-relaxed">
+                  Maktab ma'naviyat bo'limi, mahalla inspektori va psixologlar hamkorligida doimiy monitoringda turgan o'quvchilar:
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {school.internalControlStudents.map((stud, idx) => (
+                    <span key={idx} className="bg-white border border-red-150 text-rose-700 font-bold py-1 px-3 rounded-lg text-xs shadow-sm flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                      {stud}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Clubs and extracuricular fields */}
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -1250,10 +1477,25 @@ export default function SchoolPassportView({ school }: SchoolPassportViewProps) 
                         {school.finance.needsRepair ? "TA'MIRTALAB" : "YUQORI DARAJADA"}
                       </span>
                     </div>
+
+                    {school.lastRepairedYear && (
+                      <div className="pt-3.5 border-t border-slate-100 mt-3.5 space-y-2.5">
+                        <div className="flex justify-between items-center">
+                          <span>Bino holati:</span>
+                          <span className={`font-extrabold uppercase ${school.buildingStatus?.toLowerCase() === "ta'mirlanmoqda" ? "text-amber-600 animate-pulse" : "text-emerald-600"}`}>
+                            {school.buildingStatus}
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span>Oxirgi ta'mirlash:</span>
+                          <span className="font-extrabold text-slate-900 font-mono">{school.lastRepairedYear}-yil ({school.lastRepairedType})</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                <div className="mt-6 p-3 bg-red-50 border border-red-100 rounded-xl text-center text-rose-700 text-xs font-semibold">
+                <div className="mt-4 p-3 bg-red-50 border border-red-100 rounded-xl text-center text-rose-700 text-xs font-semibold">
                   Smeta va xarajatlar real vaqtda vazirlikning moliya tizimi bilan bog'langan.
                 </div>
               </div>
