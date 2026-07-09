@@ -5,23 +5,27 @@ export const districtsData: DistrictMetric[] = [
   {
     id: "guliston_shahar",
     name: "Guliston shahri",
-    schoolsCount: 32,
-    kindergartensCount: 45,
-    studentsCount: 28400,
+    schoolsCount: 27,
+    kindergartensCount: 30,
+    studentsCount: 20500,
     toddlersCount: 8900,
-    teachersCount: 1950,
+    teachersCount: 1550,
     leadersCount: 128,
     universityEntranceRate: 46.5,
     olympiadWinners: 85,
     sportWinners: 142,
     certifiedTeachersCount: 612,
     educationQualityIndex: 82.4,
-    rating: 1
+    rating: 1,
+    publicSchoolsCount: 18,
+    privateSchoolsCount: 9,
+    publicKindergartensCount: 20,
+    privateKindergartensCount: 10
   },
   {
     id: "shirin_shahar",
     name: "Shirin shahri",
-    schoolsCount: 8,
+    schoolsCount: 4,
     kindergartensCount: 12,
     studentsCount: 7200,
     toddlersCount: 2100,
@@ -32,7 +36,11 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 35,
     certifiedTeachersCount: 145,
     educationQualityIndex: 78.5,
-    rating: 4
+    rating: 4,
+    publicSchoolsCount: 4,
+    privateSchoolsCount: 0,
+    publicKindergartensCount: 9,
+    privateKindergartensCount: 3
   },
   {
     id: "yangiyer_shahar",
@@ -48,12 +56,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 68,
     certifiedTeachersCount: 224,
     educationQualityIndex: 79.8,
-    rating: 2
+    rating: 2,
+    publicSchoolsCount: 10,
+    privateSchoolsCount: 2,
+    publicKindergartensCount: 14,
+    privateKindergartensCount: 4
   },
   {
     id: "baxt_shahar",
     name: "Baxt shahri",
-    schoolsCount: 6,
+    schoolsCount: 0,
     kindergartensCount: 8,
     studentsCount: 4800,
     toddlersCount: 1600,
@@ -64,12 +76,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 28,
     certifiedTeachersCount: 82,
     educationQualityIndex: 70.2,
-    rating: 10
+    rating: 10,
+    publicSchoolsCount: 0,
+    privateSchoolsCount: 0,
+    publicKindergartensCount: 6,
+    privateKindergartensCount: 2
   },
   {
     id: "guliston_tuman",
     name: "Guliston tumani",
-    schoolsCount: 28,
+    schoolsCount: 34,
     kindergartensCount: 34,
     studentsCount: 22600,
     toddlersCount: 6200,
@@ -80,12 +96,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 115,
     certifiedTeachersCount: 310,
     educationQualityIndex: 72.1,
-    rating: 7
+    rating: 7,
+    publicSchoolsCount: 32,
+    privateSchoolsCount: 2,
+    publicKindergartensCount: 28,
+    privateKindergartensCount: 6
   },
   {
     id: "boyovut_tuman",
     name: "Boyovut tumani",
-    schoolsCount: 38,
+    schoolsCount: 57,
     kindergartensCount: 42,
     studentsCount: 31200,
     toddlersCount: 8400,
@@ -96,7 +116,11 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 148,
     certifiedTeachersCount: 420,
     educationQualityIndex: 76.3,
-    rating: 5
+    rating: 5,
+    publicSchoolsCount: 54,
+    privateSchoolsCount: 3,
+    publicKindergartensCount: 36,
+    privateKindergartensCount: 6
   },
   {
     id: "oqoltin_tuman",
@@ -112,12 +136,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 54,
     certifiedTeachersCount: 178,
     educationQualityIndex: 68.4,
-    rating: 11
+    rating: 11,
+    publicSchoolsCount: 18,
+    privateSchoolsCount: 0,
+    publicKindergartensCount: 17,
+    privateKindergartensCount: 3
   },
   {
     id: "mirzaobod_tuman",
     name: "Mirzaobod tumani",
-    schoolsCount: 22,
+    schoolsCount: 36,
     kindergartensCount: 24,
     studentsCount: 16800,
     toddlersCount: 4800,
@@ -128,12 +156,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 72,
     certifiedTeachersCount: 260,
     educationQualityIndex: 77.1,
-    rating: 3
+    rating: 3,
+    publicSchoolsCount: 34,
+    privateSchoolsCount: 2,
+    publicKindergartensCount: 20,
+    privateKindergartensCount: 4
   },
   {
     id: "sardoba_tuman",
     name: "Sardoba tumani",
-    schoolsCount: 16,
+    schoolsCount: 22,
     kindergartensCount: 18,
     studentsCount: 11900,
     toddlersCount: 3200,
@@ -144,12 +176,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 44,
     certifiedTeachersCount: 132,
     educationQualityIndex: 65.2,
-    rating: 12
+    rating: 12,
+    publicSchoolsCount: 21,
+    privateSchoolsCount: 1,
+    publicKindergartensCount: 15,
+    privateKindergartensCount: 3
   },
   {
     id: "sayxunobod_tuman",
     name: "Sayxunobod tumani",
-    schoolsCount: 24,
+    schoolsCount: 41,
     kindergartensCount: 28,
     studentsCount: 19800,
     toddlersCount: 5400,
@@ -160,12 +196,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 92,
     certifiedTeachersCount: 228,
     educationQualityIndex: 73.0,
-    rating: 6
+    rating: 6,
+    publicSchoolsCount: 39,
+    privateSchoolsCount: 2,
+    publicKindergartensCount: 24,
+    privateKindergartensCount: 4
   },
   {
     id: "sirdaryo_tuman",
     name: "Sirdaryo tumani",
-    schoolsCount: 30,
+    schoolsCount: 45,
     kindergartensCount: 36,
     studentsCount: 24800,
     toddlersCount: 7100,
@@ -176,12 +216,16 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 110,
     certifiedTeachersCount: 345,
     educationQualityIndex: 74.8,
-    rating: 8
+    rating: 8,
+    publicSchoolsCount: 42,
+    privateSchoolsCount: 3,
+    publicKindergartensCount: 30,
+    privateKindergartensCount: 6
   },
   {
     id: "xovos_tuman",
     name: "Xovos tumani",
-    schoolsCount: 26,
+    schoolsCount: 31,
     kindergartensCount: 22,
     studentsCount: 18400,
     toddlersCount: 4600,
@@ -192,7 +236,11 @@ export const districtsData: DistrictMetric[] = [
     sportWinners: 76,
     certifiedTeachersCount: 198,
     educationQualityIndex: 70.9,
-    rating: 9
+    rating: 9,
+    publicSchoolsCount: 31,
+    privateSchoolsCount: 0,
+    publicKindergartensCount: 19,
+    privateKindergartensCount: 3
   }
 ];
 
@@ -1018,7 +1066,60 @@ export const userRoles = [
 ];
 
 export function getSchoolsForDistrict(districtId: string): SchoolPassport[] {
-  return mockSchools.filter(s => s.districtId === districtId);
+  const existing = mockSchools.filter(s => s.districtId === districtId);
+  if (existing.length > 0) return existing;
+
+  const district = districtsData.find(d => d.id === districtId);
+  if (!district || district.schoolsCount === 0) return [];
+
+  const districtName = district.name;
+  const count = Math.min(district.schoolsCount, 6); // Keep it crisp and high performance
+  
+  const generated: SchoolPassport[] = [];
+  for (let i = 1; i <= count; i++) {
+    const schoolNum = i === 1 ? 1 : i === 2 ? i + 1 : i === 3 ? i + 4 : i === 4 ? i + 8 : i * 3 + 2;
+    const baseSchool = { ...mockSchools[0] };
+    generated.push({
+      ...baseSchool,
+      id: `school-dynamic-${districtId}-${schoolNum}`,
+      number: `${schoolNum}`,
+      name: `${districtName} ${schoolNum}-sonli umumta'lim maktabi`,
+      districtId: districtId,
+      address: `${districtName}, Mustaqillik ko'chasi, ${schoolNum * 2 + 3}-uy`,
+      phone: `+998 67 22${schoolNum + 10}-12-34`,
+      email: `${districtId}_maktab${schoolNum}@xtb.uz`,
+      website: `https://${schoolNum}maktab-${districtId}.uz`,
+      capacity: 500 + (schoolNum * 15),
+      activeStudents: 450 + (schoolNum * i * 4),
+      leaders: {
+        director: {
+          role: "Maktab Direktori",
+          fullName: i % 2 === 0 ? "Karimov Anvar Jo'rayevich" : "Sultonov Mansur Abduvohidovich",
+          photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150",
+          education: "Oliy (Magistr, JDPU)",
+          specialty: "Matematika / Informatika o'qituvchisi",
+          experienceYear: 12 + i,
+          phone: `+998 90 505-${schoolNum + 10}-15`,
+          email: `director.${schoolNum}@xtb.uz`,
+          receptionHours: "Seshanba: 09:00 - 12:00"
+        },
+        studyDeputy: {
+          role: "O'quv ishlari bo'yicha direktor o'rinbosari",
+          fullName: i % 2 === 0 ? "Ahmedova Gulnoza Baxtiyorovna" : "Ibragimova Dilfuza Rustamovna",
+          photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150",
+          education: "Oliy",
+          specialty: "Ona tili va adabiyot",
+          experienceYear: 10 + i,
+          phone: `+998 93 412-15-20`,
+          email: `deputy.${schoolNum}@xtb.uz`,
+          receptionHours: "Payshanba: 14:00 - 17:00"
+        },
+        spiritualDeputy: baseSchool.leaders.spiritualDeputy,
+        supplyDeputy: baseSchool.leaders.supplyDeputy
+      }
+    });
+  }
+  return generated;
 }
 
 export function getKindergartensForDistrict(districtId: string): KindergartenPassport[] {

@@ -94,6 +94,9 @@ export default function App() {
     let certified = 0;
     let qualitySum = 0;
 
+    let publicKindergartens = 0;
+    let privateKindergartens = 0;
+
     districtsData.forEach(d => {
       schools += d.schoolsCount;
       kindergartens += d.kindergartensCount;
@@ -105,6 +108,8 @@ export default function App() {
       sports += d.sportWinners;
       certified += d.certifiedTeachersCount;
       qualitySum += d.educationQualityIndex;
+      publicKindergartens += d.publicKindergartensCount ?? d.kindergartensCount;
+      privateKindergartens += d.privateKindergartensCount ?? 0;
     });
 
     return {
@@ -117,16 +122,39 @@ export default function App() {
       olympiad,
       sports,
       certified,
-      qualityAvg: (qualitySum / districtsData.length).toFixed(1)
+      qualityAvg: (qualitySum / districtsData.length).toFixed(1),
+      publicKindergartens,
+      privateKindergartens
     };
   }, []);
 
   // Charts configuration
-  const schoolTypesData = [
-    { name: "Umumta'lim", value: 184, color: "#3b82f6" },
-    { name: "Ixtisoslashtirilgan & IDUM", value: 52, color: "#10b981" },
-    { name: "Xususiy maktablar", value: 24, color: "#f59e0b" }
-  ];
+  const schoolTypesData = useMemo(() => {
+    if (selectedDistrict) {
+      const pvt = selectedDistrict.privateSchoolsCount || 0;
+      const pub = selectedDistrict.schoolsCount - pvt;
+      let specialized = Math.max(0, Math.round(pub * 0.2));
+      if (pub > 0 && specialized === 0 && pub > pvt) {
+        specialized = 1;
+      }
+      const general = Math.max(0, pub - specialized);
+      return [
+        { name: "Davlat umumta'lim", value: general, color: "#3b82f6" },
+        { name: "Ixtisoslashtirilgan & IDUM", value: specialized, color: "#10b981" },
+        { name: "Xususiy maktablar", value: pvt, color: "#f59e0b" }
+      ];
+    }
+
+    let totalPrivate = 0;
+    districtsData.forEach(d => {
+      totalPrivate += d.privateSchoolsCount || 0;
+    });
+    return [
+      { name: "Davlat umumta'lim", value: 241, color: "#3b82f6" },
+      { name: "Ixtisoslashtirilgan & IDUM", value: 62, color: "#10b981" },
+      { name: "Xususiy maktablar", value: totalPrivate, color: "#f59e0b" }
+    ];
+  }, [selectedDistrict]);
 
   const historicalAdmissionTrend = [
     { yil: "2021", kirishFoizi: 28.5 },
@@ -296,6 +324,19 @@ export default function App() {
                     </span>
                     <GraduationCap className="w-5 h-5 text-blue-600 shrink-0" />
                   </div>
+                  <div className="mt-1.5 text-[10px] text-slate-500 font-semibold font-sans">
+                    {selectedDistrict ? (
+                      <span className="flex items-center gap-1">
+                        Davlat: <span className="font-bold text-blue-600">{selectedDistrict.publicSchoolsCount ?? selectedDistrict.schoolsCount}</span> | 
+                        Xususiy: <span className="font-bold text-amber-600">{selectedDistrict.privateSchoolsCount ?? 0}</span>
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1">
+                        Davlat: <span className="font-bold text-blue-600">303</span> | 
+                        Xususiy: <span className="font-bold text-amber-600">24</span>
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 {/* 2. Jami Bog'chalar */}
@@ -306,6 +347,19 @@ export default function App() {
                       {selectedDistrict ? selectedDistrict.kindergartensCount : totalStats.kindergartens}
                     </span>
                     <HeartHandshake className="w-5 h-5 text-pink-550 shrink-0" />
+                  </div>
+                  <div className="mt-1.5 text-[10px] text-slate-500 font-semibold font-sans">
+                    {selectedDistrict ? (
+                      <span className="flex items-center gap-1">
+                        Davlat: <span className="font-bold text-pink-600">{selectedDistrict.publicKindergartensCount ?? selectedDistrict.kindergartensCount}</span> | 
+                        Nodavlat: <span className="font-bold text-purple-600">{selectedDistrict.privateKindergartensCount ?? 0}</span>
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1">
+                        Davlat: <span className="font-bold text-pink-600">{totalStats.publicKindergartens}</span> | 
+                        Nodavlat: <span className="font-bold text-purple-600">{totalStats.privateKindergartens}</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -339,6 +393,17 @@ export default function App() {
                       {selectedDistrict ? selectedDistrict.teachersCount : totalStats.teachers}
                     </span>
                     <Users className="w-5 h-5 text-indigo-600 shrink-0" />
+                  </div>
+                  <div className="mt-1.5 text-[10px] text-slate-500 font-semibold font-sans">
+                    {selectedDistrict ? (
+                      selectedDistrict.id === "guliston_shahar" ? (
+                        <span className="text-indigo-600 font-bold">1,500 nafardan ortiq malakali pedagoglar</span>
+                      ) : (
+                        <span className="text-slate-500">Malakali o'qituvchilar faoliyatda</span>
+                      )
+                    ) : (
+                      <span className="text-slate-500">Viloyat bo'yicha jami o'qituvchilar</span>
+                    )}
                   </div>
                 </div>
 
@@ -429,12 +494,17 @@ export default function App() {
                   </div>
 
                   <div className="space-y-1 text-xs">
-                    {schoolTypesData.map((item) => (
-                      <div key={item.name} className="flex justify-between items-center text-slate-600">
-                        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} /> {item.name}:</span>
-                        <span className="font-bold text-slate-900 font-mono">{item.value} ta ({Math.round(item.value/2.6)}%)</span>
-                      </div>
-                    ))}
+                    {(() => {
+                      const totalSum = schoolTypesData.reduce((acc, curr) => acc + curr.value, 0);
+                      return schoolTypesData.map((item) => (
+                        <div key={item.name} className="flex justify-between items-center text-slate-600">
+                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} /> {item.name}:</span>
+                          <span className="font-bold text-slate-900 font-mono">
+                            {item.value} ta ({totalSum > 0 ? Math.round((item.value / totalSum) * 100) : 0}%)
+                          </span>
+                        </div>
+                      ));
+                    })()}
                   </div>
                 </div>
 

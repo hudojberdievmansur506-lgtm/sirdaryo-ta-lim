@@ -32,110 +32,158 @@ export default function SirdaryoMap({
     {
       id: "sirdaryo_tuman",
       name: "Sirdaryo tumani",
-      points: "150,40 230,40 260,100 210,130 140,110",
-      color: "fill-blue-500/10 hover:fill-blue-500/30",
-      hoverColor: "fill-blue-500/40",
+      points: "140,60 155,50 175,45 195,43 215,45 230,48 245,52 240,75 245,95 235,115 225,125 215,126 195,128 165,120 140,110 145,90 138,75 140,60",
+      color: "#de4536", // Red
+      anchorX: 190,
+      anchorY: 85,
       labelX: 190,
-      labelY: 75
+      labelY: 15,
+      lineEndX: 190,
+      lineEndY: 28,
+      badgeValue: "253,1"
     },
     {
       id: "sayxunobod_tuman",
       name: "Sayxunobod tumani",
-      points: "230,40 310,50 310,120 250,140 210,130 260,100",
-      color: "fill-indigo-500/10 hover:fill-indigo-500/30",
-      hoverColor: "fill-indigo-500/40",
-      labelX: 260,
-      labelY: 95
+      points: "245,52 260,54 280,60 295,68 310,78 325,90 320,105 315,120 325,140 305,135 275,125 250,130 225,125 235,115 245,95 240,75 245,52",
+      color: "#56af62", // Green
+      anchorX: 275,
+      anchorY: 95,
+      labelX: 355,
+      labelY: 30,
+      lineEndX: 340,
+      lineEndY: 45,
+      badgeValue: "185,3"
     },
     {
       id: "guliston_shahar",
       name: "Guliston shahri",
-      points: "230,130 270,130 270,165 230,165",
-      color: "fill-pink-500/15 hover:fill-pink-500/40",
-      hoverColor: "fill-pink-500/50",
-      labelX: 250,
-      labelY: 152
+      points: "235,150 255,145 265,160 245,170 235,150",
+      color: "#1c2b42", // Dark Navy/Black
+      anchorX: 248,
+      anchorY: 156,
+      labelX: 395,
+      labelY: 205,
+      lineEndX: 290,
+      lineEndY: 185,
+      badgeValue: "2 803,1"
     },
     {
       id: "guliston_tuman",
       name: "Guliston tumani",
-      points: "250,140 310,120 330,180 280,210 210,210 210,185",
-      color: "fill-teal-500/10 hover:fill-teal-500/30",
-      hoverColor: "fill-teal-500/40",
-      labelX: 275,
-      labelY: 180
+      points: "225,125 250,130 275,125 305,135 325,140 335,160 345,175 345,190 305,205 275,200 245,205 215,195 225,175 220,150 225,125",
+      color: "#8439ad", // Purple
+      anchorX: 285,
+      anchorY: 165,
+      labelX: 375,
+      labelY: 120,
+      lineEndX: 325,
+      lineEndY: 145,
+      badgeValue: "230,8"
     },
     {
       id: "yangiyer_shahar",
       name: "Yangiyer shahri",
-      points: "205,285 240,285 240,310 205,310",
-      color: "fill-amber-500/15 hover:fill-amber-500/40",
-      hoverColor: "fill-amber-500/50",
-      labelX: 220,
-      labelY: 302
+      points: "235,285 255,285 260,305 240,310 235,285",
+      color: "#ffffff", // White
+      anchorX: 247,
+      anchorY: 297,
+      labelX: 145,
+      labelY: 370,
+      lineEndX: 195,
+      lineEndY: 320,
+      badgeValue: "1 633,2"
     },
     {
       id: "shirin_shahar",
       name: "Shirin shahri",
-      points: "305,270 335,270 335,295 305,295",
-      color: "fill-cyan-500/15 hover:fill-cyan-500/40",
-      hoverColor: "fill-cyan-500/50",
-      labelX: 320,
-      labelY: 285
+      points: "345,295 365,275 385,255 395,270 380,295 355,305 345,295",
+      color: "#de4536", // Red / Orange tip
+      anchorX: 365,
+      anchorY: 285,
+      labelX: 365,
+      labelY: 365,
+      lineEndX: 350,
+      lineEndY: 330,
+      badgeValue: "1 448,8"
     },
     {
       id: "baxt_shahar",
       name: "Baxt shahri",
-      points: "165,95 200,95 200,120 165,120",
-      color: "fill-emerald-500/15 hover:fill-emerald-500/40",
-      hoverColor: "fill-emerald-500/50",
-      labelX: 182,
-      labelY: 110
+      points: "165,95 185,95 190,115 170,115 165,95",
+      color: "#ffffff", // White
+      anchorX: 177,
+      anchorY: 105,
+      labelX: 110,
+      labelY: 65,
+      lineEndX: 155,
+      lineEndY: 95,
+      badgeValue: "752,4"
     },
     {
       id: "mirzaobod_tuman",
       name: "Mirzaobod tumani",
-      points: "140,110 210,130 210,185 190,240 120,220 120,160",
-      color: "fill-emerald-500/10 hover:fill-emerald-500/30",
-      hoverColor: "fill-emerald-500/40",
-      labelX: 155,
-      labelY: 175
+      points: "140,110 165,120 195,128 215,126 225,125 220,150 225,175 215,195 230,235 240,260 235,285 215,305 190,305 185,265 190,240 165,230 145,225 120,220 135,185 120,160 140,110",
+      color: "#efa236", // Yellow-Orange
+      anchorX: 175,
+      anchorY: 190,
+      labelX: 105,
+      labelY: 120,
+      lineEndX: 145,
+      lineEndY: 155,
+      badgeValue: "128,7"
     },
     {
       id: "oqoltin_tuman",
       name: "Oqoltin tumani",
-      points: "120,160 120,220 100,280 40,240 60,180",
-      color: "fill-rose-500/10 hover:fill-rose-500/30",
-      hoverColor: "fill-rose-500/40",
-      labelX: 90,
-      labelY: 215
+      points: "120,160 135,185 120,220 110,250 95,280 75,270 55,255 45,235 55,205 75,185 95,170 120,160",
+      color: "#3da385", // Teal-Green
+      anchorX: 85,
+      anchorY: 220,
+      labelX: 55,
+      labelY: 195,
+      lineEndX: 75,
+      lineEndY: 210,
+      badgeValue: "102,3"
     },
     {
       id: "sardoba_tuman",
       name: "Sardoba tumani",
-      points: "120,220 190,240 180,310 90,320 100,280",
-      color: "fill-sky-500/10 hover:fill-sky-500/30",
-      hoverColor: "fill-sky-500/40",
-      labelX: 140,
-      labelY: 275
+      points: "120,220 145,225 165,230 190,240 185,265 190,305 185,325 155,320 125,315 105,305 95,280 110,250 120,220",
+      color: "#193ea0", // Dark Blue
+      anchorX: 145,
+      anchorY: 275,
+      labelX: 55,
+      labelY: 315,
+      lineEndX: 110,
+      lineEndY: 290,
+      badgeValue: "137,4"
     },
     {
       id: "boyovut_tuman",
       name: "Boyovut tumani",
-      points: "280,210 330,180 390,210 360,300 280,310 280,250",
-      color: "fill-orange-500/10 hover:fill-orange-500/30",
-      hoverColor: "fill-orange-500/40",
-      labelX: 320,
-      labelY: 240
+      points: "215,195 245,205 275,200 305,205 345,190 360,210 380,230 385,255 365,275 345,295 315,290 285,290 255,285 235,285 240,260 230,235 215,195",
+      color: "#7edbd5", // Light turquoise
+      anchorX: 300,
+      anchorY: 245,
+      labelX: 385,
+      labelY: 285,
+      lineEndX: 345,
+      lineEndY: 260,
+      badgeValue: "269,3"
     },
     {
       id: "xovos_tuman",
       name: "Xovos tumani",
-      points: "180,310 280,310 260,390 190,380 150,350 140,320",
-      color: "fill-violet-500/10 hover:fill-violet-500/30",
-      hoverColor: "fill-violet-500/40",
-      labelX: 210,
-      labelY: 345
+      points: "235,285 240,310 260,305 255,285 285,290 315,290 345,295 330,320 315,340 295,360 275,375 255,385 235,375 215,360 195,345 185,325 190,305 215,305 235,285",
+      color: "#ef6334", // Orange-red
+      anchorX: 260,
+      anchorY: 340,
+      labelX: 260,
+      labelY: 420,
+      lineEndX: 260,
+      lineEndY: 390,
+      badgeValue: "167,4"
     }
   ];
 
@@ -165,30 +213,19 @@ export default function SirdaryoMap({
   return (
     <div id="gis-interactive-map-panel" className="bg-[#fbfcfa] rounded-3xl p-6 border border-slate-200/90 flex flex-col xl:flex-row gap-6 relative shadow-sm">
       
-      {/* Svg Map Stage with organic leaf background pattern to match the user's uploaded map design */}
+      {/* Svg Map Stage - Cleaned background to draw full focus onto the beautifully designed map */}
       <div 
-        className="flex-1 relative rounded-2xl p-4 border border-slate-200/80 min-h-[400px] flex items-center justify-center overflow-hidden shadow-sm"
-        style={{
-          backgroundColor: "#f7f9f5",
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%2314b8a6' fill-opacity='0.08'%3E%3Cpath d='M30 20c10-10 25-15 35-5s5 25-5 35S35 45 30 50c-5-5-15-5-25-15s-5-25 5-35c10-10 20 0 20 20zm0 10c-5-5-12-6-16-2s-2 12 3 16 12 2 16-3c2-2 1-11-3-11zm0 0c5-5 12-6 16-2s2 12-3 16c-5 5-12 2-16-3-2-2-1-11 3-11z'/%3E%3Cpath d='M90 80c10-10 25-15 35-5s5 25-5 35-25-5-30-10c-5-5-15-5-25-15s-5-25 5-35c10-10 20 0 20 20zm0 10c-5-5-12-6-16-2s-2 12 3 16 12 2 16-3c2-2 1-11-3-11zm0 0c5-5 12-6 16-2s2 12-3 16c-5 5-12 2-16-3-2-2-1-11 3-11z'/%3E%3C/g%3E%3C/svg%3E")`,
-          backgroundSize: '120px 120px'
-        }}
+        className="flex-1 relative rounded-2xl p-6 border border-slate-100 min-h-[460px] flex items-center justify-center overflow-hidden shadow-inner bg-white"
       >
         
-        {/* Absolute header overlay on the left mimicking the uploaded image */}
-        <div className="absolute left-6 top-8 pointer-events-none z-10 hidden md:flex flex-col">
-          <span className="font-sans font-black text-sm md:text-[15px] tracking-wider text-[#008c9e] border-l-[3.5px] border-[#0da1b5] pl-3 leading-snug uppercase">
-            Sirdaryo Viloyati<br />Ma'muriy Hududiy<br />Tuzilishi
-          </span>
-        </div>
-
-        {/* Layer Background Subtle Radial Grid overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(#0e1b2f05_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
+        {/* Layer Background Subtle Grid for premium map feels */}
+        <div className="absolute inset-0 bg-[radial-gradient(#0e1b2f02_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
         
         <svg 
-          viewBox="0 0 420 400" 
-          className="w-full max-w-[420px] h-auto select-none overflow-visible"
+          viewBox="0 0 460 450" 
+          className="w-full max-w-[460px] h-auto select-none overflow-visible"
         >
+          {/* Main District Polygons Mesh */}
           {[...mapRegions]
             .sort((a, b) => {
               const aIsCity = a.id.includes("shahar");
@@ -215,68 +252,127 @@ export default function SirdaryoMap({
                   key={region.id} 
                   className="cursor-pointer transition-all duration-300 ease-out"
                 >
-                  {/* SVG district boundaries drawing using beautiful unified solid turquoise/teal fills */}
+                  {/* SVG district boundaries matching the user's solid color palette */}
                   <polygon
                     points={region.points}
                     strokeLinejoin="round"
                     className="transition-all duration-300"
                     style={{
-                      fill: isSelected 
-                        ? "#0284c7" 
+                      fill: region.color,
+                      stroke: isSelected 
+                        ? "#f59e0b" // gold/amber highlight for selected
                         : isHovered 
-                          ? "#00c5e3" 
-                          : "#0da1b5",
-                      stroke: "#ffffff",
-                      strokeWidth: isSelected ? "3px" : isHovered ? "2.5px" : "1.8px",
+                          ? "#334155" // dark gray highlight for hover
+                          : "#ffffff", // clean high-contrast boundaries exactly like the reference image
+                      strokeWidth: isSelected ? "3.5px" : isHovered ? "2.2px" : "1.5px",
                       filter: isSelected 
-                        ? "drop-shadow(0 4px 12px rgba(2,132,199,0.35))" 
+                        ? "drop-shadow(0 6px 12px rgba(0,0,0,0.22))" 
                         : isHovered 
-                          ? "drop-shadow(0 3px 8px rgba(0,197,227,0.25))" 
-                          : "none"
+                          ? "brightness(1.05) drop-shadow(0 4px 8px rgba(0,0,0,0.12))" 
+                          : "none",
+                      transition: "all 0.3s ease-out"
                     }}
                     onClick={() => onSelectDistrict(districtMetric)}
                     onMouseMove={(e) => handleMouseMove(e, region.id)}
                     onMouseLeave={handleMouseLeave}
                   />
-                  
-                  {/* Center marker dot indicating high-fidelity location */}
-                  <circle 
-                    cx={region.labelX} 
-                    cy={region.labelY - 5} 
-                    r={isSelected ? 6.5 : 5} 
-                    className="pointer-events-none transition-all duration-300"
-                    style={{
-                      fill: isSelected 
-                        ? "#f59e0b" 
-                        : districtMetric.educationQualityIndex >= 80 
-                          ? "#10b981" 
-                          : districtMetric.educationQualityIndex >= 75 
-                            ? "#3b82f6" 
-                            : districtMetric.educationQualityIndex >= 70 
-                              ? "#f59e0b" 
-                              : "#ef4444",
-                      stroke: "#ffffff",
-                      strokeWidth: "1.5px",
-                      filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.15))"
-                    }}
-                  />
-  
-                  {/* Micro Label text with white text-shadow stroke overlay for high legibility */}
-                  <text
-                    x={region.labelX}
-                    y={region.labelY + 14}
-                    textAnchor="middle"
-                    className="text-[10px] font-black font-sans pointer-events-none transition-all tracking-wide"
-                    style={{
-                      fill: isSelected ? "#0f172a" : "#1e293b",
-                      textShadow: "1px 1px 0px #ffffff, -1px 1px 0px #ffffff, 1px -1px 0px #ffffff, -1px -1px 0px #ffffff"
-                    }}
-                  >
-                    {districtMetric.name.split(" ")[0]}
-                  </text>
                 </g>
               );
             })}
+
+          {/* Dotted lines, dots, and green label boxes exactly like the reference image */}
+          {mapRegions.map((region) => {
+            const districtMetric = districtsData.find(d => d.id === region.id) || districtsData[0];
+            const isSelected = selectedDistrict?.id === region.id;
+            const isHovered = hoveredDistrict?.id === region.id;
+            const isAnySelected = !!selectedDistrict;
+            const opacityClass = isAnySelected ? (isSelected ? "opacity-100" : "opacity-40") : "opacity-100";
+            
+            return (
+              <g 
+                key={`label-${region.id}`}
+                className={`pointer-events-none transition-all duration-300 ${opacityClass}`}
+              >
+                {/* Dotted pointing leader line */}
+                <line
+                  x1={region.anchorX}
+                  y1={region.anchorY}
+                  x2={region.lineEndX}
+                  y2={region.lineEndY}
+                  stroke="#4b5563"
+                  strokeWidth={isSelected || isHovered ? "1.6" : "1.1"}
+                  strokeDasharray="3,3"
+                  className="transition-all duration-300"
+                />
+                
+                {/* Center marker anchor dot inside the district */}
+                <circle
+                  cx={region.anchorX}
+                  cy={region.anchorY}
+                  r={isSelected ? "4.5" : isHovered ? "4" : "3.2"}
+                  fill={isSelected ? "#eab308" : "#1f2937"}
+                  stroke="#ffffff"
+                  strokeWidth="0.8"
+                  className="transition-all duration-300"
+                />
+                
+                {/* Small target ending dot at the turn/label */}
+                <circle
+                  cx={region.lineEndX}
+                  cy={region.lineEndY}
+                  r="1.8"
+                  fill="#1f2937"
+                />
+
+                {/* Elegant serif font label for district name */}
+                <text
+                  x={region.labelX}
+                  y={region.labelY}
+                  textAnchor="middle"
+                  className="text-[10px] font-bold tracking-tight transition-all duration-300"
+                  style={{
+                    fill: isSelected ? "#15803d" : "#3b6038",
+                    fontFamily: "Georgia, Garamond, serif",
+                    transform: isHovered || isSelected ? "scale(1.03)" : "none",
+                    transformOrigin: `${region.labelX}px ${region.labelY}px`
+                  }}
+                >
+                  {region.name}
+                </text>
+
+                {/* Green badge box showing the metric value */}
+                <g 
+                  style={{
+                    transform: isHovered || isSelected ? "scale(1.05)" : "none",
+                    transformOrigin: `${region.labelX}px ${region.labelY + 12}px`
+                  }}
+                  className="transition-all duration-300"
+                >
+                  <rect
+                    x={region.labelX - 27}
+                    y={region.labelY + 5}
+                    width="54"
+                    height="15"
+                    rx="2.5"
+                    fill="#009c48"
+                    stroke="#ffffff"
+                    strokeWidth="1"
+                    style={{
+                      filter: "drop-shadow(0 1.5px 3px rgba(0,156,72,0.3))"
+                    }}
+                  />
+                  <text
+                    x={region.labelX}
+                    y={region.labelY + 16}
+                    textAnchor="middle"
+                    className="text-[9px] font-bold fill-white font-mono"
+                  >
+                    {region.badgeValue}
+                  </text>
+                </g>
+              </g>
+            );
+          })}
         </svg>
 
         {/* Dynamic Hover Tooltip inside SVG sandbox boundary */}
@@ -298,11 +394,25 @@ export default function SirdaryoMap({
             <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs">
               <div className="flex flex-col">
                 <span className="text-[9px] text-slate-400 font-semibold uppercase">Maktablar</span>
-                <span className="font-bold text-slate-800">{hoveredDistrict.schoolsCount} ta</span>
+                <span className="font-bold text-slate-800">
+                  {hoveredDistrict.schoolsCount} ta
+                  {hoveredDistrict.privateSchoolsCount !== undefined && hoveredDistrict.privateSchoolsCount > 0 && (
+                    <span className="text-[9px] font-medium text-slate-500 block leading-none mt-0.5">
+                      (D: {hoveredDistrict.publicSchoolsCount} | X: {hoveredDistrict.privateSchoolsCount})
+                    </span>
+                  )}
+                </span>
               </div>
               <div className="flex flex-col">
                 <span className="text-[9px] text-slate-400 font-semibold uppercase">Bog'chalar</span>
-                <span className="font-bold text-slate-800">{hoveredDistrict.kindergartensCount} ta</span>
+                <span className="font-bold text-slate-800">
+                  {hoveredDistrict.kindergartensCount} ta
+                  {hoveredDistrict.privateKindergartensCount !== undefined && hoveredDistrict.privateKindergartensCount > 0 && (
+                    <span className="text-[9px] font-medium text-slate-500 block leading-none mt-0.5">
+                      (D: {hoveredDistrict.publicKindergartensCount} | N: {hoveredDistrict.privateKindergartensCount})
+                    </span>
+                  )}
+                </span>
               </div>
               <div className="flex flex-col col-span-2">
                 <span className="text-[9px] text-slate-400 font-semibold uppercase">O'quv/Tarbiyalanuvchi</span>
@@ -478,6 +588,56 @@ export default function SirdaryoMap({
                       {selectedDistrict.olympiadWinners} g'olib / {selectedDistrict.sportWinners} sport
                     </span>
                   </div>
+
+                  {/* Public/Private schools breakdown */}
+                  {selectedDistrict.schoolsCount > 0 && (
+                    <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-sm space-y-1.5">
+                      <span className="text-[10px] uppercase font-mono font-bold text-slate-400 block">Maktablar Taqsimoti</span>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-slate-600 font-medium font-sans">Davlat maktablari:</span>
+                        <span className="font-extrabold font-mono text-blue-600">{selectedDistrict.publicSchoolsCount ?? selectedDistrict.schoolsCount} ta</span>
+                      </div>
+                      <div className="flex justify-between items-center text-xs border-t border-slate-100 pt-1.5">
+                        <span className="text-slate-600 font-medium font-sans">Xususiy maktablar:</span>
+                        <span className="font-extrabold font-mono text-amber-600">{selectedDistrict.privateSchoolsCount ?? 0} ta</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Public/Private kindergartens breakdown */}
+                  {selectedDistrict.kindergartensCount > 0 && (
+                    <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-sm space-y-1.5">
+                      <span className="text-[10px] uppercase font-mono font-bold text-slate-400 block">Bog'chalar Taqsimoti</span>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-slate-600 font-medium font-sans">Davlat bog'chalari:</span>
+                        <span className="font-extrabold font-mono text-pink-600">{selectedDistrict.publicKindergartensCount ?? selectedDistrict.kindergartensCount} ta</span>
+                      </div>
+                      <div className="flex justify-between items-center text-xs border-t border-slate-100 pt-1.5">
+                        <span className="text-slate-600 font-medium font-sans">Nodavlat (Xususiy/Oilaviy):</span>
+                        <span className="font-extrabold font-mono text-purple-600">{selectedDistrict.privateKindergartensCount ?? 0} ta</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Pedagoglar breakdown */}
+                  {selectedDistrict.teachersCount > 0 && (
+                    <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-sm space-y-1.5">
+                      <span className="text-[10px] uppercase font-mono font-bold text-slate-400 block">Kadrlar Salohiyati</span>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-slate-600 font-medium font-sans">Jami pedagoglar:</span>
+                        <span className="font-extrabold font-mono text-indigo-600">{selectedDistrict.teachersCount} ta</span>
+                      </div>
+                      <div className="flex justify-between items-center text-xs border-t border-slate-100 pt-1.5">
+                        <span className="text-slate-600 font-medium font-sans">Sertifikatli ustozlar:</span>
+                        <span className="font-extrabold font-mono text-emerald-600">{selectedDistrict.certifiedTeachersCount} ta</span>
+                      </div>
+                      {selectedDistrict.id === "guliston_shahar" && (
+                        <div className="text-[10px] text-indigo-700 bg-indigo-50/70 p-2 rounded-lg font-medium mt-1 leading-snug">
+                          Shaharda 1,500 nafardan ortiq malakali pedagog-o'qituvchilar faoliyat yuritadi.
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </>

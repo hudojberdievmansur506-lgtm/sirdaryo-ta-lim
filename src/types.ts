@@ -18,6 +18,10 @@ export interface DistrictMetric {
   certifiedTeachersCount: number;
   educationQualityIndex: number; // 0 - 100
   rating: number; // rank
+  publicSchoolsCount?: number;
+  privateSchoolsCount?: number;
+  publicKindergartensCount?: number;
+  privateKindergartensCount?: number;
 }
 
 export interface Teacher {
