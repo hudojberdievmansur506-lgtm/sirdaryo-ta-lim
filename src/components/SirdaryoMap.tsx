@@ -33,7 +33,7 @@ export default function SirdaryoMap({
       id: "sirdaryo_tuman",
       name: "Sirdaryo tumani",
       points: "140,60 155,50 175,45 195,43 215,45 230,48 245,52 240,75 245,95 235,115 225,125 215,126 195,128 165,120 140,110 145,90 138,75 140,60",
-      color: "#de4536", // Red
+      color: "#e74c3c", // Vibrant Coral Red
       anchorX: 190,
       anchorY: 85,
       labelX: 190,
@@ -46,7 +46,7 @@ export default function SirdaryoMap({
       id: "sayxunobod_tuman",
       name: "Sayxunobod tumani",
       points: "245,52 260,54 280,60 295,68 310,78 325,90 320,105 315,120 325,140 305,135 275,125 250,130 225,125 235,115 245,95 240,75 245,52",
-      color: "#56af62", // Green
+      color: "#2ecc71", // Vibrant Grass Green
       anchorX: 275,
       anchorY: 95,
       labelX: 355,
@@ -59,7 +59,7 @@ export default function SirdaryoMap({
       id: "guliston_shahar",
       name: "Guliston shahri",
       points: "235,150 255,145 265,160 245,170 235,150",
-      color: "#1c2b42", // Dark Navy/Black
+      color: "#2c3e50", // Dark Slate Blue / Navy
       anchorX: 248,
       anchorY: 156,
       labelX: 395,
@@ -72,7 +72,7 @@ export default function SirdaryoMap({
       id: "guliston_tuman",
       name: "Guliston tumani",
       points: "225,125 250,130 275,125 305,135 325,140 335,160 345,175 345,190 305,205 275,200 245,205 215,195 225,175 220,150 225,125",
-      color: "#8439ad", // Purple
+      color: "#9b59b6", // Vibrant Purple
       anchorX: 285,
       anchorY: 165,
       labelX: 375,
@@ -85,7 +85,7 @@ export default function SirdaryoMap({
       id: "yangiyer_shahar",
       name: "Yangiyer shahri",
       points: "235,285 255,285 260,305 240,310 235,285",
-      color: "#ffffff", // White
+      color: "#ffffff", // Pure White
       anchorX: 247,
       anchorY: 297,
       labelX: 145,
@@ -98,7 +98,7 @@ export default function SirdaryoMap({
       id: "shirin_shahar",
       name: "Shirin shahri",
       points: "345,295 365,275 385,255 395,270 380,295 355,305 345,295",
-      color: "#de4536", // Red / Orange tip
+      color: "#ffffff", // Pure White to match other city spots in reference image
       anchorX: 365,
       anchorY: 285,
       labelX: 365,
@@ -111,7 +111,7 @@ export default function SirdaryoMap({
       id: "baxt_shahar",
       name: "Baxt shahri",
       points: "165,95 185,95 190,115 170,115 165,95",
-      color: "#ffffff", // White
+      color: "#ffffff", // Pure White
       anchorX: 177,
       anchorY: 105,
       labelX: 110,
@@ -124,7 +124,7 @@ export default function SirdaryoMap({
       id: "mirzaobod_tuman",
       name: "Mirzaobod tumani",
       points: "140,110 165,120 195,128 215,126 225,125 220,150 225,175 215,195 230,235 240,260 235,285 215,305 190,305 185,265 190,240 165,230 145,225 120,220 135,185 120,160 140,110",
-      color: "#efa236", // Yellow-Orange
+      color: "#efa236", // Golden-Amber Yellow
       anchorX: 175,
       anchorY: 190,
       labelX: 105,
@@ -137,7 +137,7 @@ export default function SirdaryoMap({
       id: "oqoltin_tuman",
       name: "Oqoltin tumani",
       points: "120,160 135,185 120,220 110,250 95,280 75,270 55,255 45,235 55,205 75,185 95,170 120,160",
-      color: "#3da385", // Teal-Green
+      color: "#3da385", // Beautiful Medium Green/Teal
       anchorX: 85,
       anchorY: 220,
       labelX: 55,
@@ -150,7 +150,7 @@ export default function SirdaryoMap({
       id: "sardoba_tuman",
       name: "Sardoba tumani",
       points: "120,220 145,225 165,230 190,240 185,265 190,305 185,325 155,320 125,315 105,305 95,280 110,250 120,220",
-      color: "#193ea0", // Dark Blue
+      color: "#1f3a93", // Royal Deep Blue
       anchorX: 145,
       anchorY: 275,
       labelX: 55,
@@ -163,7 +163,7 @@ export default function SirdaryoMap({
       id: "boyovut_tuman",
       name: "Boyovut tumani",
       points: "215,195 245,205 275,200 305,205 345,190 360,210 380,230 385,255 365,275 345,295 315,290 285,290 255,285 235,285 240,260 230,235 215,195",
-      color: "#7edbd5", // Light turquoise
+      color: "#7cedd4", // Bright Cyan/Mint
       anchorX: 300,
       anchorY: 245,
       labelX: 385,
@@ -176,7 +176,7 @@ export default function SirdaryoMap({
       id: "xovos_tuman",
       name: "Xovos tumani",
       points: "235,285 240,310 260,305 255,285 285,290 315,290 345,295 330,320 315,340 295,360 275,375 255,385 235,375 215,360 195,345 185,325 190,305 215,305 235,285",
-      color: "#ef6334", // Orange-red
+      color: "#e67e22", // Hot Orange/Coral
       anchorX: 260,
       anchorY: 340,
       labelX: 260,
@@ -213,19 +213,58 @@ export default function SirdaryoMap({
   return (
     <div id="gis-interactive-map-panel" className="bg-[#fbfcfa] rounded-3xl p-6 border border-slate-200/90 flex flex-col xl:flex-row gap-6 relative shadow-sm">
       
-      {/* Svg Map Stage - Cleaned background to draw full focus onto the beautifully designed map */}
-      <div 
-        className="flex-1 relative rounded-2xl p-6 border border-slate-100 min-h-[460px] flex items-center justify-center overflow-hidden shadow-inner bg-white"
-      >
+      {/* Map Left Area */}
+      <div className="flex-1 flex flex-col gap-3">
+        {/* Svg Map Stage - Cleaned background to draw full focus onto the beautifully designed map */}
+        <div 
+          className="relative rounded-3xl p-6 border border-sky-400/40 min-h-[480px] flex items-center justify-center overflow-hidden shadow-2xl bg-gradient-to-b from-[#3ba3df] to-[#2481ba] flex-1"
+        >
         
         {/* Layer Background Subtle Grid for premium map feels */}
-        <div className="absolute inset-0 bg-[radial-gradient(#0e1b2f02_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
         
+        {/* Ambient radial lighting center glow */}
+        <div className="absolute w-[400px] h-[400px] rounded-full bg-sky-200/20 blur-3xl pointer-events-none" />
+
         <svg 
           viewBox="0 0 460 450" 
-          className="w-full max-w-[460px] h-auto select-none overflow-visible"
+          className="w-full max-w-[460px] h-auto select-none overflow-visible relative z-10"
         >
-          {/* Main District Polygons Mesh */}
+          <defs>
+            <filter id="soft-map-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="3" dy="5" stdDeviation="5" floodColor="#0f2b48" floodOpacity="0.45" />
+            </filter>
+          </defs>
+
+          {/* 1. LAYER ONE: Soft Drop Shadow Layer for organic 3D float depth */}
+          <g filter="url(#soft-map-shadow)" opacity="0.8">
+            {mapRegions.map((region) => (
+              <polygon
+                key={`shadow-${region.id}`}
+                points={region.points}
+                fill="#112942"
+                stroke="#112942"
+                strokeWidth="4"
+                strokeLinejoin="round"
+              />
+            ))}
+          </g>
+
+          {/* 2. LAYER TWO: Bluish Slate Extrusion Layer to build realistic side bevel lips */}
+          <g transform="translate(3, 4.5)">
+            {mapRegions.map((region) => (
+              <polygon
+                key={`extrusion-${region.id}`}
+                points={region.points}
+                fill="#71869d"
+                stroke="#71869d"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+            ))}
+          </g>
+
+          {/* 3. LAYER THREE: Main Colored Map Layer on Top */}
           {[...mapRegions]
             .sort((a, b) => {
               const aIsCity = a.id.includes("shahar");
@@ -252,7 +291,6 @@ export default function SirdaryoMap({
                   key={region.id} 
                   className="cursor-pointer transition-all duration-300 ease-out"
                 >
-                  {/* SVG district boundaries matching the user's solid color palette */}
                   <polygon
                     points={region.points}
                     strokeLinejoin="round"
@@ -260,15 +298,15 @@ export default function SirdaryoMap({
                     style={{
                       fill: region.color,
                       stroke: isSelected 
-                        ? "#f59e0b" // gold/amber highlight for selected
+                        ? "#f1c40f" // brilliant gold for selected
                         : isHovered 
-                          ? "#334155" // dark gray highlight for hover
-                          : "#ffffff", // clean high-contrast boundaries exactly like the reference image
-                      strokeWidth: isSelected ? "3.5px" : isHovered ? "2.2px" : "1.5px",
+                          ? "#34495e" // clean contrast dark slate for hover
+                          : "#ffffff", // pristine white boundaries exactly like the reference image
+                      strokeWidth: isSelected ? "3.5px" : isHovered ? "2.2px" : "1.8px",
                       filter: isSelected 
-                        ? "drop-shadow(0 6px 12px rgba(0,0,0,0.22))" 
+                        ? "drop-shadow(0 4px 8px rgba(0,0,0,0.25))" 
                         : isHovered 
-                          ? "brightness(1.05) drop-shadow(0 4px 8px rgba(0,0,0,0.12))" 
+                          ? "brightness(1.05) drop-shadow(0 2px 5px rgba(0,0,0,0.15))" 
                           : "none",
                       transition: "all 0.3s ease-out"
                     }}
@@ -280,26 +318,27 @@ export default function SirdaryoMap({
               );
             })}
 
-          {/* Dotted lines, dots, and green label boxes exactly like the reference image */}
+          {/* 4. LAYER FOUR: Premium high-legibility leaders and glass-morphic text indicators */}
           {mapRegions.map((region) => {
             const districtMetric = districtsData.find(d => d.id === region.id) || districtsData[0];
             const isSelected = selectedDistrict?.id === region.id;
             const isHovered = hoveredDistrict?.id === region.id;
             const isAnySelected = !!selectedDistrict;
-            const opacityClass = isAnySelected ? (isSelected ? "opacity-100" : "opacity-40") : "opacity-100";
+            const opacityClass = isAnySelected ? (isSelected ? "opacity-100" : "opacity-45") : "opacity-100";
             
             return (
               <g 
                 key={`label-${region.id}`}
                 className={`pointer-events-none transition-all duration-300 ${opacityClass}`}
               >
-                {/* Dotted pointing leader line */}
+                {/* Clean white pointer line */}
                 <line
                   x1={region.anchorX}
                   y1={region.anchorY}
                   x2={region.lineEndX}
                   y2={region.lineEndY}
-                  stroke="#4b5563"
+                  stroke="#ffffff"
+                  strokeOpacity="0.55"
                   strokeWidth={isSelected || isHovered ? "1.6" : "1.1"}
                   strokeDasharray="3,3"
                   className="transition-all duration-300"
@@ -310,9 +349,9 @@ export default function SirdaryoMap({
                   cx={region.anchorX}
                   cy={region.anchorY}
                   r={isSelected ? "4.5" : isHovered ? "4" : "3.2"}
-                  fill={isSelected ? "#eab308" : "#1f2937"}
-                  stroke="#ffffff"
-                  strokeWidth="0.8"
+                  fill={isSelected ? "#f1c40f" : "#ffffff"}
+                  stroke="#1a5276"
+                  strokeWidth="1"
                   className="transition-all duration-300"
                 />
                 
@@ -321,18 +360,19 @@ export default function SirdaryoMap({
                   cx={region.lineEndX}
                   cy={region.lineEndY}
                   r="1.8"
-                  fill="#1f2937"
+                  fill="#ffffff"
                 />
 
-                {/* Elegant serif font label for district name */}
+                {/* Highly readable text labels with a soft glowing back-shadow */}
                 <text
                   x={region.labelX}
                   y={region.labelY}
                   textAnchor="middle"
                   className="text-[10px] font-bold tracking-tight transition-all duration-300"
                   style={{
-                    fill: isSelected ? "#15803d" : "#3b6038",
+                    fill: isSelected ? "#f1c40f" : "#ffffff",
                     fontFamily: "Georgia, Garamond, serif",
+                    textShadow: "0 1px 3px rgba(0,0,0,0.85), 0 0 5px rgba(0,0,0,0.5)",
                     transform: isHovered || isSelected ? "scale(1.03)" : "none",
                     transformOrigin: `${region.labelX}px ${region.labelY}px`
                   }}
@@ -340,7 +380,7 @@ export default function SirdaryoMap({
                   {region.name}
                 </text>
 
-                {/* Green badge box showing the metric value */}
+                {/* Clean premium pill badges showing the value */}
                 <g 
                   style={{
                     transform: isHovered || isSelected ? "scale(1.05)" : "none",
@@ -353,19 +393,19 @@ export default function SirdaryoMap({
                     y={region.labelY + 5}
                     width="54"
                     height="15"
-                    rx="2.5"
-                    fill="#009c48"
-                    stroke="#ffffff"
+                    rx="7.5"
+                    fill="rgba(255, 255, 255, 0.95)"
+                    stroke="rgba(0, 0, 0, 0.05)"
                     strokeWidth="1"
                     style={{
-                      filter: "drop-shadow(0 1.5px 3px rgba(0,156,72,0.3))"
+                      filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.15))"
                     }}
                   />
                   <text
                     x={region.labelX}
                     y={region.labelY + 16}
                     textAnchor="middle"
-                    className="text-[9px] font-bold fill-white font-mono"
+                    className="text-[9px] font-bold fill-[#1b4f72] font-mono"
                   >
                     {region.badgeValue}
                   </text>
@@ -445,6 +485,7 @@ export default function SirdaryoMap({
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
             <span>&lt; 70 ball (Past)</span>
           </div>
+        </div>
         </div>
       </div>
 
