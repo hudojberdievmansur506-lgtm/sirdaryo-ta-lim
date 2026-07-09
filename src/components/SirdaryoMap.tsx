@@ -98,7 +98,7 @@ export default function SirdaryoMap({
       id: "shirin_shahar",
       name: "Shirin shahri",
       points: "345,295 365,275 385,255 395,270 380,295 355,305 345,295",
-      color: "#ffffff", // Pure White to match other city spots in reference image
+      color: "#e74c3c", // Coral Red Tip on bottom right to match reference image
       anchorX: 365,
       anchorY: 285,
       labelX: 365,
@@ -111,7 +111,7 @@ export default function SirdaryoMap({
       id: "baxt_shahar",
       name: "Baxt shahri",
       points: "165,95 185,95 190,115 170,115 165,95",
-      color: "#ffffff", // Pure White
+      color: "#e74c3c", // Coral Red to seamlessly merge with Sirdaryo district as shown in the reference image
       anchorX: 177,
       anchorY: 105,
       labelX: 110,
@@ -124,7 +124,7 @@ export default function SirdaryoMap({
       id: "mirzaobod_tuman",
       name: "Mirzaobod tumani",
       points: "140,110 165,120 195,128 215,126 225,125 220,150 225,175 215,195 230,235 240,260 235,285 215,305 190,305 185,265 190,240 165,230 145,225 120,220 135,185 120,160 140,110",
-      color: "#efa236", // Golden-Amber Yellow
+      color: "#f39c12", // Golden Yellow-Orange
       anchorX: 175,
       anchorY: 190,
       labelX: 105,
@@ -137,7 +137,7 @@ export default function SirdaryoMap({
       id: "oqoltin_tuman",
       name: "Oqoltin tumani",
       points: "120,160 135,185 120,220 110,250 95,280 75,270 55,255 45,235 55,205 75,185 95,170 120,160",
-      color: "#3da385", // Beautiful Medium Green/Teal
+      color: "#45b39d", // Dusty Sage Green/Teal
       anchorX: 85,
       anchorY: 220,
       labelX: 55,
@@ -163,7 +163,7 @@ export default function SirdaryoMap({
       id: "boyovut_tuman",
       name: "Boyovut tumani",
       points: "215,195 245,205 275,200 305,205 345,190 360,210 380,230 385,255 365,275 345,295 315,290 285,290 255,285 235,285 240,260 230,235 215,195",
-      color: "#7cedd4", // Bright Cyan/Mint
+      color: "#7cedd4", // Bright Mint/Teal
       anchorX: 300,
       anchorY: 245,
       labelX: 385,
@@ -187,6 +187,24 @@ export default function SirdaryoMap({
     }
   ];
 
+  // Helper to color borders according to their Education Quality index (TSI)
+  const getQualityBorderColor = (index: number) => {
+    if (index >= 80) return "stroke-emerald-500";
+    if (index >= 75) return "stroke-blue-500";
+    if (index >= 70) return "stroke-amber-500";
+    return "stroke-rose-500";
+  };
+
+  const maxBevelOffset = 14;
+  const getBevelColor = (offset: number) => {
+    // Elegant RGB color interpolation for extremely realistic 3D metallic gradient side bevel walls
+    const ratio = offset / maxBevelOffset;
+    const r = Math.round(180 - (180 - 74) * ratio);
+    const g = Math.round(196 - (196 - 90) * ratio);
+    const b = Math.round(214 - (214 - 108) * ratio);
+    return `rgb(${r}, ${g}, ${b})`;
+  };
+
   const handleMouseMove = (e: React.MouseEvent, districtId: string) => {
     const parentContainer = e.currentTarget.getBoundingClientRect();
     setTooltipPos({
@@ -200,14 +218,6 @@ export default function SirdaryoMap({
 
   const handleMouseLeave = () => {
     setHoveredDistrict(null);
-  };
-
-  // Helper to color borders according to their Education Quality index (TSI)
-  const getQualityBorderColor = (index: number) => {
-    if (index >= 80) return "stroke-emerald-500";
-    if (index >= 75) return "stroke-blue-500";
-    if (index >= 70) return "stroke-amber-500";
-    return "stroke-rose-500";
   };
 
   return (
@@ -236,33 +246,38 @@ export default function SirdaryoMap({
             </filter>
           </defs>
 
-          {/* 1. LAYER ONE: Soft Drop Shadow Layer for organic 3D float depth */}
-          <g filter="url(#soft-map-shadow)" opacity="0.8">
+          {/* 1. LAYER ONE: Soft Deep Drop Shadow Layer for organic 3D float depth */}
+          <g filter="url(#soft-map-shadow)" opacity="0.65" transform="translate(11, 16)">
             {mapRegions.map((region) => (
               <polygon
                 key={`shadow-${region.id}`}
                 points={region.points}
-                fill="#112942"
-                stroke="#112942"
-                strokeWidth="4"
+                fill="#050d18"
+                stroke="#050d18"
+                strokeWidth="6"
                 strokeLinejoin="round"
               />
             ))}
           </g>
 
-          {/* 2. LAYER TWO: Bluish Slate Extrusion Layer to build realistic side bevel lips */}
-          <g transform="translate(3, 4.5)">
-            {mapRegions.map((region) => (
-              <polygon
-                key={`extrusion-${region.id}`}
-                points={region.points}
-                fill="#71869d"
-                stroke="#71869d"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-            ))}
-          </g>
+          {/* 2. LAYER TWO: Solid 3D Stack Extrusion Bevel Layer to construct thick side bevel lips */}
+          {Array.from({ length: maxBevelOffset }, (_, i) => i + 1).map((offset) => {
+            const bevelColor = getBevelColor(offset);
+            return (
+              <g key={`extrusion-${offset}`} transform={`translate(${offset * 0.5}, ${offset * 0.75})`}>
+                {mapRegions.map((region) => (
+                  <polygon
+                    key={`extrusion-${region.id}-${offset}`}
+                    points={region.points}
+                    fill={bevelColor} // Perfect realistic silver-blue to dark-slate gradient bevel side walls
+                    stroke={bevelColor}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                ))}
+              </g>
+            );
+          })}
 
           {/* 3. LAYER THREE: Main Colored Map Layer on Top */}
           {[...mapRegions]
@@ -317,102 +332,6 @@ export default function SirdaryoMap({
                 </g>
               );
             })}
-
-          {/* 4. LAYER FOUR: Premium high-legibility leaders and glass-morphic text indicators */}
-          {mapRegions.map((region) => {
-            const districtMetric = districtsData.find(d => d.id === region.id) || districtsData[0];
-            const isSelected = selectedDistrict?.id === region.id;
-            const isHovered = hoveredDistrict?.id === region.id;
-            const isAnySelected = !!selectedDistrict;
-            const opacityClass = isAnySelected ? (isSelected ? "opacity-100" : "opacity-45") : "opacity-100";
-            
-            return (
-              <g 
-                key={`label-${region.id}`}
-                className={`pointer-events-none transition-all duration-300 ${opacityClass}`}
-              >
-                {/* Clean white pointer line */}
-                <line
-                  x1={region.anchorX}
-                  y1={region.anchorY}
-                  x2={region.lineEndX}
-                  y2={region.lineEndY}
-                  stroke="#ffffff"
-                  strokeOpacity="0.55"
-                  strokeWidth={isSelected || isHovered ? "1.6" : "1.1"}
-                  strokeDasharray="3,3"
-                  className="transition-all duration-300"
-                />
-                
-                {/* Center marker anchor dot inside the district */}
-                <circle
-                  cx={region.anchorX}
-                  cy={region.anchorY}
-                  r={isSelected ? "4.5" : isHovered ? "4" : "3.2"}
-                  fill={isSelected ? "#f1c40f" : "#ffffff"}
-                  stroke="#1a5276"
-                  strokeWidth="1"
-                  className="transition-all duration-300"
-                />
-                
-                {/* Small target ending dot at the turn/label */}
-                <circle
-                  cx={region.lineEndX}
-                  cy={region.lineEndY}
-                  r="1.8"
-                  fill="#ffffff"
-                />
-
-                {/* Highly readable text labels with a soft glowing back-shadow */}
-                <text
-                  x={region.labelX}
-                  y={region.labelY}
-                  textAnchor="middle"
-                  className="text-[10px] font-bold tracking-tight transition-all duration-300"
-                  style={{
-                    fill: isSelected ? "#f1c40f" : "#ffffff",
-                    fontFamily: "Georgia, Garamond, serif",
-                    textShadow: "0 1px 3px rgba(0,0,0,0.85), 0 0 5px rgba(0,0,0,0.5)",
-                    transform: isHovered || isSelected ? "scale(1.03)" : "none",
-                    transformOrigin: `${region.labelX}px ${region.labelY}px`
-                  }}
-                >
-                  {region.name}
-                </text>
-
-                {/* Clean premium pill badges showing the value */}
-                <g 
-                  style={{
-                    transform: isHovered || isSelected ? "scale(1.05)" : "none",
-                    transformOrigin: `${region.labelX}px ${region.labelY + 12}px`
-                  }}
-                  className="transition-all duration-300"
-                >
-                  <rect
-                    x={region.labelX - 27}
-                    y={region.labelY + 5}
-                    width="54"
-                    height="15"
-                    rx="7.5"
-                    fill="rgba(255, 255, 255, 0.95)"
-                    stroke="rgba(0, 0, 0, 0.05)"
-                    strokeWidth="1"
-                    style={{
-                      filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.15))"
-                    }}
-                  />
-                  <text
-                    x={region.labelX}
-                    y={region.labelY + 16}
-                    textAnchor="middle"
-                    className="text-[9px] font-bold fill-[#1b4f72] font-mono"
-                  >
-                    {region.badgeValue}
-                  </text>
-                </g>
-              </g>
-            );
-          })}
         </svg>
 
         {/* Dynamic Hover Tooltip inside SVG sandbox boundary */}
